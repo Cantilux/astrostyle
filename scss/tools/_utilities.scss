@@ -169,10 +169,10 @@ $_name-characters: 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ01234567
 // - `class`: the class name before the value name (default: the key; null for value names only);
 // - `responsive`: `true` for a `@<breakpoint>` variant at every breakpoint, or a list of them.
 @mixin utilities($utilities) {
-  /* stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer */
+  // stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer
   @layer #{registry.layer-names()};
 
-  /* stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer */
+  // stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer
   @layer #{config.$layer}.utilities {
     @include rules($utilities);
   }

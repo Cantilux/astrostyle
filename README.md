@@ -335,7 +335,7 @@ Newake, Powerr, Rimma Sans, SCHABO and Free Fat Font are **not bundled**: Newake
 | 📱 | **Mobile first** | Narrow screens are the base. Bigger layouts are added with `min-width` only, and components react to their container, not the window. |
 | 🪶 | **Low specificity** | One class per selector at most. No IDs, no `!important`. Your CSS always wins. |
 | 🧱 | **Component-based** | Self-contained components with no outer margins, combined with layout objects. |
-| 🎨 | **Easy to customize** | Change a custom property at runtime, configure with Sass `@use … with (…)`, add variants and themes with public mixins, or build new components with the same tools. |
+| 🎨 | **Easy to customize** | Change a custom property at runtime, configure with Sass `@use … with (…)`, add variants, themes and utility classes with public mixins, or build new components with the same tools. |
 | 🚫 | **No framework lock-in** | Plain HTML and CSS first, native elements (`<dialog>`, popover, `<details>`) where possible, and tiny vanilla JS modules only where HTML is not enough. |
 
 </details>
@@ -392,7 +392,7 @@ The house rules, illustrated. Each image has an expandable text version below it
 - Specificity budget: `(0,0,0)` in Generic and Elements (everything wrapped in `:where()`), `(0,1,0)` everywhere else.
 - Never use IDs, `!important`, type-qualified classes (`button.ap-c-button`) or chains between components (`.ap-c-card .ap-c-button`).
 - States come from native and ARIA attributes first (`:disabled`, `[aria-invalid="true"]`, `[aria-expanded="true"]`, `[aria-current]`). `is-*` and `has-*` classes only when no attribute fits.
-- `data-ap-*` attributes are JavaScript hooks and are never styled. Themes use `data-ap-theme`.
+- `data-ap-*` attributes are JavaScript hooks and are never styled, except `data-ap-theme` (themes) and `data-ap-density` (density regions).
 - Custom properties: `--ap-{token}` (global), `--ap-{component}-{property}` (component), `--_{name}` (private, inside a component).
 
 </details>

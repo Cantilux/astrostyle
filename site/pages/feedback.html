@@ -26,7 +26,7 @@
   <pre tabindex="0"><code>&lt;span class="ap-c-tag ap-c-tag--success"&gt;Ready&lt;/span&gt;
 &lt;span class="ap-c-tag ap-c-tag--danger ap-c-tag--solid" aria-label="3 unread messages"&gt;3&lt;/span&gt;
 &lt;span class="ap-c-tag" style="--ap-tag-tone: var(--ap-palette-indigo)"&gt;Factions&lt;/span&gt;</code></pre>
-  <p class="docs-note">Tones: <code>--accent</code>, <code>--success</code>, <code>--warning</code>, <code>--danger</code>, <code>--info</code>; add <code>--solid</code> to fill and <code>--sm</code> for a tighter tag. A count works as a badge: give it a name that says what is counted.</p>
+  <p class="docs-note">Tones: <code class="docs-token">--accent</code>, <code class="docs-token">--success</code>, <code class="docs-token">--warning</code>, <code class="docs-token">--danger</code>, <code class="docs-token">--info</code>; add <code class="docs-token">--solid</code> to fill and <code class="docs-token">--sm</code> for a tighter tag. A count works as a badge: give it a name that says what is counted.</p>
   {{tokens-tag}}
 </section>
 
@@ -73,11 +73,13 @@
     <div class="ap-c-field"><label class="ap-c-field__label" for="p-repair">Repairs, 85%</label><progress class="ap-c-progress ap-c-progress--success" id="p-repair" max="100" value="85">85%</progress></div>
     <div class="ap-c-field"><label class="ap-c-field__label" for="p-heat">Reactor heat, 70%</label><progress class="ap-c-progress ap-c-progress--warning" id="p-heat" max="100" value="70">70%</progress></div>
     <div class="ap-c-field"><label class="ap-c-field__label" for="p-hull">Hull integrity, 20%</label><progress class="ap-c-progress ap-c-progress--danger" id="p-hull" max="100" value="20">20%</progress></div>
+    <div class="ap-c-field"><label class="ap-c-field__label" for="p-sync">Nav sync, 55%</label><progress class="ap-c-progress ap-c-progress--info" id="p-sync" max="100" value="55">55%</progress></div>
+    <div class="ap-c-field"><label class="ap-c-field__label" for="p-boost">Booster, small, 60%</label><progress class="ap-c-progress ap-c-progress--accent ap-c-progress--sm" id="p-boost" max="100" value="60">60%</progress></div>
     <div class="ap-c-field"><label class="ap-c-field__label" for="p-charts">Downloading charts</label><progress class="ap-c-progress" id="p-charts"></progress></div>
   </div>
   <pre tabindex="0"><code>&lt;progress class="ap-c-progress" max="100" value="40"&gt;40%&lt;/progress&gt;
 &lt;progress class="ap-c-progress" aria-label="Downloading charts"&gt;&lt;/progress&gt;  &lt;!-- indeterminate --&gt;</code></pre>
-  <p class="docs-note">A native <code>&lt;progress&gt;</code>: without a <code>value</code> it is indeterminate. Tones: <code>--accent</code> (default), <code>--success</code>, <code>--warning</code>, <code>--danger</code>, <code>--info</code>; <code>--sm</code> halves the height. For discrete levels use the <a href="forms.html#meter">segmented meter</a>.</p>
+  <p class="docs-note">A native <code>&lt;progress&gt;</code>: without a <code>value</code> it is indeterminate. Tones: <code class="docs-token">--accent</code> (default), <code class="docs-token">--success</code>, <code class="docs-token">--warning</code>, <code class="docs-token">--danger</code>, <code class="docs-token">--info</code>; <code class="docs-token">--sm</code> halves the height. For discrete levels use the <a href="forms.html#meter">segmented meter</a>.</p>
   {{tokens-progress}}
 </section>
 
@@ -94,7 +96,7 @@
   <pre tabindex="0"><code>&lt;span class="ap-o-cluster ap-o-cluster--gap-sm" role="status"&gt;
   &lt;span class="ap-c-spinner" aria-hidden="true"&gt;&lt;/span&gt; Plotting course…
 &lt;/span&gt;</code></pre>
-  <p class="docs-note">The ring is decorative: the text in the <code>role="status"</code> region says what is happening. Modifiers: <code>--sm</code>, <code>--lg</code>, <code>--spectrum</code>.</p>
+  <p class="docs-note">The ring is decorative: the text in the <code>role="status"</code> region says what is happening. Modifiers: <code class="docs-token">--sm</code>, <code class="docs-token">--lg</code>, <code class="docs-token">--spectrum</code>.</p>
   {{tokens-spinner}}
 </section>
 

@@ -25,7 +25,7 @@
   </div>
   <pre tabindex="0"><code>&lt;button class="ap-c-button ap-c-button--accent" type="button"&gt;Jump&lt;/button&gt;
 &lt;button class="ap-c-button ap-c-button--danger ap-c-button--outline" type="button"&gt;Abort&lt;/button&gt;</code></pre>
-  <p class="docs-note">A tone fills the button; <code>--outline</code> keeps only its border, with the label in the text color (alone, it outlines in the accent). Keep one filled action per group.</p>
+  <p class="docs-note">A tone fills the button; <code class="docs-token">--outline</code> keeps only its border, with the label in the text color (alone, it outlines in the accent). Keep one filled action per group.</p>
 </section>
 
 <section class="ap-o-stack ap-o-stack--gap-lg" aria-labelledby="sizes">
@@ -38,7 +38,7 @@
     <button class="ap-c-button ap-c-button--icon" type="button" aria-label="Next"><svg class="ap-c-button__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <button class="ap-c-button ap-c-button--icon ap-c-button--square" type="button" aria-label="Next"><svg class="ap-c-button__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
-  <p class="docs-note">Icon-only buttons need an <code>aria-label</code>. There is no <code>--sm</code>: buttons are never shorter than 40px, except inside a <a href="foundations.html#sizes">compact density region</a> (32px).</p>
+  <p class="docs-note">Icon-only buttons need an <code>aria-label</code>. There is no <code class="docs-token">--sm</code>: buttons are never shorter than 40px, except inside a <a href="foundations.html#sizes">compact density region</a> (32px).</p>
 </section>
 
 <section class="ap-o-stack ap-o-stack--gap-lg" aria-labelledby="states">
@@ -69,7 +69,7 @@
 <section class="ap-o-stack ap-o-stack--gap-lg" aria-labelledby="custom">
   <h2 class="ap-c-section-heading" id="custom">Customize <span class="ap-c-section-heading__index">05</span></h2>
   <div class="ap-o-cluster">
-    <button class="ap-c-button" type="button" style="--ap-button-bg: var(--ap-palette-indigo); --ap-button-fg: var(--ap-palette-white); --ap-button-border-color: var(--ap-palette-indigo)">Indigo, inline tokens</button>
+    <button class="ap-c-button ap-c-button--accent" type="button" style="--ap-button-tone: var(--ap-palette-indigo); --ap-button-ink: var(--ap-palette-white)">Indigo, inline tokens</button>
     <button class="ap-c-button ap-c-button--accent" type="button" style="--ap-button-radius: 0">No radius</button>
   </div>
   <pre tabindex="0"><code>/* any color as a tone: combine with a tone modifier, e.g. ap-c-button--accent */
