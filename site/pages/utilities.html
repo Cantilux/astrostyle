@@ -37,3 +37,27 @@
     <span class="docs-box ap-u-hidden ap-u-block@lg">lg and up</span>
   </div>
 </section>
+
+<section class="ap-o-stack ap-o-stack--gap-lg" aria-labelledby="api">
+  <h2 class="ap-c-section-heading" id="api">Your own utilities <span class="ap-c-section-heading__index">05</span></h2>
+  <p>With Sass, <code>ap.utilities()</code> generates helper classes from a map, in the same utilities layer and with the same mobile-first variants. Each entry names a utility; its classes are <code>ap-u-&lt;class&gt;-&lt;value&gt;</code>.</p>
+  <pre tabindex="0"><code>@use 'pkg:astrostyle' as ap;
+@include ap.emit;
+
+@include ap.utilities((
+  gap: (property: gap, values: (sm: ap.space(sm), lg: ap.space(lg)), responsive: true),
+  px: (property: (padding-inline-start, padding-inline-end), values: (0: 0, md: ap.space(md))),
+  overflow: (property: overflow, values: (auto, hidden), responsive: (md, lg)),
+  shadow: (property: box-shadow, values: (null: ap.token(elevation-raised))),
+));
+
+// .ap-u-gap-sm  .ap-u-gap-lg  .ap-u-gap-sm@sm … .ap-u-gap-lg@xl
+// .ap-u-px-0  .ap-u-px-md  .ap-u-overflow-auto  .ap-u-overflow-hidden@md  .ap-u-shadow</code></pre>
+  <div class="ap-o-stack ap-o-stack--gap-sm">
+    <p><code>property</code>: one CSS property, or a list that all take the value.</p>
+    <p><code>values</code>: a map of names to values, or a list of values that are also their names. A <code>null</code> name gives the class alone.</p>
+    <p><code>class</code>: the part before the value name; the entry's key by default, <code>null</code> for the value name alone (as <code>ap-u-hidden</code>).</p>
+    <p><code>responsive</code>: <code>true</code> for a variant at every breakpoint, or a list of breakpoints. Wider breakpoints win.</p>
+  </div>
+  <p class="docs-note">Include it at the root of the stylesheet. Names use letters, digits, <code>-</code> and <code>_</code> only; an unknown key or breakpoint fails compilation.</p>
+</section>

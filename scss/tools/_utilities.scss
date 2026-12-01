@@ -1,0 +1,179 @@
+// Utility class generator (ITCSS Tools, no CSS output until included). `utilities()` is public;
+// the framework's own utility families are configurations of `rules()`. Contract: README › Make
+// it yours.
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:meta';
+@use 'sass:string';
+@use '../settings/config';
+@use '../settings/scales';
+@use 'media';
+@use 'registry';
+
+// Keys a utility definition may have.
+$_keys: (property, class, values, responsive);
+
+// Characters allowed in a class name part, so classes never need escaping.
+$_name-characters: 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_';
+
+// Selector of a utility class, optionally with a responsive `@<breakpoint>` suffix.
+@function selector($name, $breakpoint: null) {
+  $class: '.#{config.$prefix}-u-#{$name}';
+
+  @if $breakpoint {
+    $class: '#{$class}\\@#{$breakpoint}';
+  }
+
+  @return registry.scoped($class);
+}
+
+// `$part` as a string after checking it can appear in a class name unescaped.
+@function _name-part($part, $utility) {
+  $part: '#{$part}';
+
+  @if string.length($part) == 0 {
+    @error 'astrostyle: utility `#{$utility}` has an empty class name part.';
+  }
+
+  @for $i from 1 through string.length($part) {
+    @if not string.index($_name-characters, string.slice($part, $i, $i)) {
+      @error 'astrostyle: utility `#{$utility}`: `#{$part}` is not a valid class name part (letters, digits, `-` and `_` only).';
+    }
+  }
+
+  @return $part;
+}
+
+// (class name: value) map of one utility definition; invalid definitions fail compilation.
+@function _classes($key, $utility) {
+  @if meta.type-of($utility) != 'map' {
+    @error 'astrostyle: utility `#{$key}` must be a map with `property` and `values`.';
+  }
+
+  @each $name in map.keys($utility) {
+    @if not list.index($_keys, $name) {
+      @error 'astrostyle: utility `#{$key}` has the unknown key `#{$name}`. Known: #{$_keys}.';
+    }
+  }
+
+  @if not map.get($utility, property) {
+    @error 'astrostyle: utility `#{$key}` needs a `property`.';
+  }
+
+  $values: map.get($utility, values);
+
+  @if not $values or list.length($values) == 0 {
+    @error 'astrostyle: utility `#{$key}` needs `values`.';
+  }
+
+  // A list of values names each class after its value.
+  @if meta.type-of($values) != 'map' {
+    $named: ();
+
+    @each $value in $values {
+      $named: map.set($named, $value, $value);
+    }
+
+    $values: $named;
+  }
+
+  $prefix: $key;
+
+  @if map.has-key($utility, class) {
+    $prefix: map.get($utility, class);
+  }
+
+  $classes: ();
+
+  @each $suffix, $value in $values {
+    $name: null;
+
+    @if $prefix and $suffix {
+      $name: '#{_name-part($prefix, $key)}-#{_name-part($suffix, $key)}';
+    } @else if $prefix or $suffix {
+      $name: _name-part($prefix or $suffix, $key);
+    } @else {
+      @error 'astrostyle: utility `#{$key}` has neither a class nor a value name for `#{$value}`.';
+    }
+
+    $classes: map.set($classes, $name, $value);
+  }
+
+  @return $classes;
+}
+
+// Breakpoints a utility has `@<breakpoint>` variants for: every one with `responsive: true`, the
+// listed ones with a list, none by default. Unknown breakpoints fail compilation.
+@function _breakpoints($key, $utility) {
+  $responsive: map.get($utility, responsive);
+
+  @if not $responsive {
+    @return ();
+  }
+
+  @if $responsive == true {
+    @return map.keys(scales.$breakpoints-values);
+  }
+
+  @each $breakpoint in $responsive {
+    @if not map.has-key(scales.$breakpoints-values, $breakpoint) {
+      @error 'astrostyle: utility `#{$key}` lists the unknown breakpoint `#{$breakpoint}`. Known: #{map.keys(scales.$breakpoints-values)}.';
+    }
+  }
+
+  @return $responsive;
+}
+
+// Emits one rule per class of every utility in `$utilities`, for `$breakpoint` (all viewports
+// when null).
+@mixin _class-rules($utilities, $breakpoint: null) {
+  @each $key, $utility in $utilities {
+    @each $name, $value in _classes($key, $utility) {
+      #{selector($name, $breakpoint)} {
+        @each $property in map.get($utility, property) {
+          #{$property}: $value;
+        }
+      }
+    }
+  }
+}
+
+// Emits the classes of `$utilities` without a cascade layer: every base class first, then one
+// mobile-first media query per breakpoint, in breakpoint order, holding the responsive variants,
+// so a wider breakpoint wins over a narrower one and over the base class.
+@mixin rules($utilities) {
+  @include _class-rules($utilities);
+
+  @each $breakpoint, $width in scales.$breakpoints-values {
+    $responsive: ();
+
+    @each $key, $utility in $utilities {
+      @if list.index(_breakpoints($key, $utility), $breakpoint) {
+        $responsive: map.set($responsive, $key, $utility);
+      }
+    }
+
+    @if list.length($responsive) > 0 {
+      @include media.mq($breakpoint) {
+        @include _class-rules($responsive, $breakpoint);
+      }
+    }
+  }
+}
+
+// Generates custom utility classes in the framework's utilities layer, so they win over
+// components without `!important`. Include it at the root of a stylesheet. Each entry of
+// `$utilities` is `<key>: (property, values, class?, responsive?)`:
+// - `property`: a CSS property, or a list of properties that all take the value;
+// - `values`: a map (name: value) or a list of values that are also their names;
+// - `class`: the class name before the value name (default: the key; null for value names only);
+// - `responsive`: `true` for a `@<breakpoint>` variant at every breakpoint, or a list of them.
+@mixin utilities($utilities) {
+  /* stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer */
+  @layer #{registry.layer-names()};
+
+  /* stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer */
+  @layer #{config.$layer}.utilities {
+    @include rules($utilities);
+  }
+}

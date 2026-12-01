@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import postcss from 'postcss'
 import selectorParser from 'postcss-selector-parser'
-import { compileConfigured } from './helpers/sass.mjs'
-import { declarationsOf, rules } from './helpers/css.mjs'
+import { compileConfigured, compileError, compileFixture } from './helpers/sass.mjs'
+import { declarationsOf, rules, topLevelAtRules } from './helpers/css.mjs'
 
 const css = compileConfigured()
 
@@ -38,6 +38,94 @@ test('there is one text utility per type role', () => {
 test('the focusable visually-hidden variant reappears on focus', () => {
   assert.ok(
     declarationsOf(css, '.ap-u-visually-hidden-focusable:where(:not(:focus, :focus-within))'),
+  )
+})
+
+// Compiles `@include ap.utilities(<map>)` after the configured `@use`.
+const custom = (map, config = '') =>
+  compileFixture(
+    `@use 'index' as ap${config ? ` with (${config})` : ''};\n@include ap.utilities(${map});`,
+  )
+
+test('utilities() names classes <class>-<value> and sets every listed property', () => {
+  const css = custom(
+    '(px: (property: (padding-inline-start, padding-inline-end), values: (0: 0, md: ap.space(md))))',
+  )
+  assert.deepEqual(declarationsOf(css, '.ap-u-px-md'), {
+    'padding-inline-start': 'var(--ap-space-md)',
+    'padding-inline-end': 'var(--ap-space-md)',
+  })
+  assert.ok(declarationsOf(css, '.ap-u-px-0'))
+})
+
+test('utilities() takes value lists, a custom class, value names only or a class alone', () => {
+  const css = custom(`(
+    overflow: (property: overflow, values: (auto, hidden)),
+    place: (property: place-items, class: center, values: (null: center)),
+    pos: (property: position, class: null, values: (relative: relative)),
+  )`)
+  assert.deepEqual(declarationsOf(css, '.ap-u-overflow-hidden'), { overflow: 'hidden' })
+  assert.deepEqual(declarationsOf(css, '.ap-u-center'), { 'place-items': 'center' })
+  assert.deepEqual(declarationsOf(css, '.ap-u-relative'), { position: 'relative' })
+})
+
+test('utilities() emits mobile-first variants after the base classes, in breakpoint order', () => {
+  const css = custom(
+    `(gap: (property: gap, values: (sm: ap.space(sm)), responsive: true),
+      wrap: (property: flex-wrap, values: (yes: wrap), responsive: (lg)))`,
+  )
+  const order = rules(css).flatMap((rule) => rule.selectors)
+  assert.deepEqual(order, [
+    '.ap-u-gap-sm',
+    '.ap-u-wrap-yes',
+    '.ap-u-gap-sm\\@sm',
+    '.ap-u-gap-sm\\@md',
+    '.ap-u-gap-sm\\@lg',
+    '.ap-u-wrap-yes\\@lg',
+    '.ap-u-gap-sm\\@xl',
+  ])
+  const media = []
+  postcss.parse(css).walkAtRules('media', (rule) => media.push(rule.params))
+  assert.deepEqual(media, [
+    '(min-width: 36em)',
+    '(min-width: 48em)',
+    '(min-width: 64em)',
+    '(min-width: 80em)',
+  ])
+})
+
+test('utilities() lands in the utilities layer and declares the layer order first', () => {
+  const css = custom('(gap: (property: gap, values: (sm: 1px)))')
+  assert.deepEqual(topLevelAtRules(css), [
+    '@layer astrostyle.generic, astrostyle.elements, astrostyle.objects, astrostyle.components, astrostyle.utilities',
+    '@layer astrostyle.utilities',
+  ])
+  assert.equal(rules(css)[0].layer, 'astrostyle.utilities')
+})
+
+test('utilities() follows $prefix, $scope and $layer', () => {
+  const css = custom(
+    '(gap: (property: gap, values: (sm: 1px)))',
+    "$prefix: 'x', $scope: '.app', $layer: 'ui'",
+  )
+  assert.ok(declarationsOf(css, '.x-u-gap-sm:where(.app, .app *)'))
+  assert.equal(rules(css)[0].layer, 'ui.utilities')
+})
+
+test('utilities() rejects invalid definitions', () => {
+  const error = (map) => compileError(`@use 'index' as ap; @include ap.utilities(${map});`)
+  assert.match(error('(gap: 1)'), /utility `gap` must be a map/)
+  assert.match(error('(gap: (values: (a: 1)))'), /utility `gap` needs a `property`/)
+  assert.match(error('(gap: (property: gap))'), /utility `gap` needs `values`/)
+  assert.match(error('(gap: (property: gap, values: (a: 1), size: 1))'), /unknown key `size`/)
+  assert.match(error('(gap: (property: gap, values: ("1/2": 1)))'), /`1\/2` is not a valid/)
+  assert.match(
+    error('(gap: (property: gap, values: (a: 1), responsive: (xxl)))'),
+    /unknown breakpoint `xxl`/,
+  )
+  assert.match(
+    error('(gap: (property: gap, class: null, values: (null: 1)))'),
+    /neither a class nor a value name/,
   )
 })
 
