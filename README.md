@@ -179,6 +179,16 @@ Every token is a CSS custom property (`--ap-accent`, `--ap-space-md`, `--ap-text
 }
 ```
 
+Need helper classes astrostyle does not ship? Generate them from a map, with mobile-first `@<breakpoint>` variants. They land in the utilities layer, so they win over components without `!important`:
+
+```scss
+@include ap.utilities((
+  gap: (property: gap, values: (sm: ap.space(sm), lg: ap.space(lg)), responsive: true),
+  px: (property: (padding-inline-start, padding-inline-end), values: (0: 0, md: ap.space(md))),
+));
+// .ap-u-gap-sm, .ap-u-gap-lg, .ap-u-gap-sm@md …, .ap-u-px-0, .ap-u-px-md
+```
+
 At runtime, any token can be overridden with plain CSS. astrostyle lives in cascade layers, so your styles always win:
 
 ```css

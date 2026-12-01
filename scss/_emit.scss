@@ -1,6 +1,7 @@
 // Output entry point: declares the ITCSS cascade layers and emits the implemented layers.
 @use 'sass:list';
 @use 'settings/config';
+@use 'tools/registry';
 @use 'generic/tokens';
 @use 'generic/box-sizing';
 @use 'generic/reset';
@@ -24,21 +25,12 @@
 @use 'utilities/display';
 @use 'components';
 
-// ITCSS layers that output CSS, in cascade order.
-$_layers: (generic, elements, objects, components, utilities);
-
 // Emits the framework. Include it once, at the root of a stylesheet. `$core: false` leaves out
 // everything but components (for per-component files); `$components` overrides the configured
 // selection. The layer order is always declared first.
 @mixin emit($core: true, $components: config.$components) {
-  $names: ();
-
-  @each $layer in $_layers {
-    $names: list.append($names, '#{config.$layer}.#{$layer}', $separator: comma);
-  }
-
   /* stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer */
-  @layer #{$names};
+  @layer #{registry.layer-names()};
 
   @if $core {
     @include _core-before-components;

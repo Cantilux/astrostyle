@@ -12,6 +12,20 @@
 @use '../settings/scales';
 @use '../settings/themes';
 
+// ITCSS layers that output CSS, in cascade order.
+$layers: (generic, elements, objects, components, utilities);
+
+// Comma-separated list of the framework's cascade layers in order, for an `@layer` statement.
+@function layer-names() {
+  $names: ();
+
+  @each $layer in $layers {
+    $names: list.append($names, '#{config.$layer}.#{$layer}', $separator: comma);
+  }
+
+  @return $names;
+}
+
 // Converts a px length to rem on a 16px root; other values pass through unchanged.
 @function rem($length) {
   @if meta.type-of($length) == 'number' and math.unit($length) == 'px' {
