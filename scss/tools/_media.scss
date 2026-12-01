@@ -21,7 +21,7 @@
 // Applies the content when the (optionally named) container is at least `$from` wide.
 @mixin cq($from, $name: null) {
   @if $name {
-    /* stylelint-disable-next-line container-name-pattern -- the name is a consumer argument */
+    // stylelint-disable-next-line container-name-pattern -- the name is a consumer argument
     @container #{$name} (min-width: #{_breakpoint($from)}) {
       @content;
     }
