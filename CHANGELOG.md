@@ -1,5 +1,9 @@
 # astrostyle
 
+## 0.7.0
+
+Not published. The 0.7.0 milestone added only test infrastructure (real-browser, visual regression, accessibility and right-to-left checks), so it has no package release; the version number is skipped so that npm versions match the roadmap milestones.
+
 ## 0.6.2
 
 ### Patch Changes
