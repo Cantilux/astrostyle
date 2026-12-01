@@ -125,6 +125,38 @@ test('type, space and size tokens are emitted in rem', () => {
   assert.equal(root['--ap-radius-card'], '22px')
 })
 
+test('a compact density region shrinks controls to the 32px size', () => {
+  const css = compileConfigured()
+  assert.equal(declarationsOf(css, ':where(:root)')['--ap-size-control-sm'], '2rem')
+  assert.deepEqual(
+    declarationsOf(css, ':where(:root[data-ap-density=compact], :root [data-ap-density=compact])'),
+    { '--ap-size-control': 'var(--ap-size-control-sm)' },
+  )
+  const scoped = compileConfigured("$scope: '.astroprisma', $prefix: 'x'")
+  assert.ok(
+    declarationsOf(
+      scoped,
+      ':where(.astroprisma[data-x-density=compact], .astroprisma [data-x-density=compact])',
+    ),
+  )
+})
+
+test('$densities adds a density region and rejects unknown sizes', () => {
+  const css = compileConfigured('$densities: (roomy: (control: control-lg))')
+  assert.deepEqual(
+    declarationsOf(css, ':where(:root[data-ap-density=roomy], :root [data-ap-density=roomy])'),
+    { '--ap-size-control': 'var(--ap-size-control-lg)' },
+  )
+  assert.match(
+    compileError("@use 'index' with ($densities: (tiny: (control: control-xs)));"),
+    /density `tiny` points `control` at the unknown size `control-xs`/,
+  )
+  assert.match(
+    compileError("@use 'index' with ($densities: (tiny: (knob: control-sm)));"),
+    /density `tiny` remaps the unknown size `knob`/,
+  )
+})
+
 test('a theme may not redefine a theme-independent token', () => {
   assert.match(
     compileError("@use 'index' with ($themes: (light: (space-md: 1px)));"),

@@ -9,6 +9,11 @@ Text-like inputs and textareas. Docs: `site/pages/forms.html`. Tokens: `$tokens`
 <textarea class="ap-c-input" id="log"></textarea>
 ```
 
+## Sizes
+
+- Default: 40px tall; 32px inside a compact density region (`data-ap-density="compact"` on any ancestor).
+- `--lg`: 48px tall, wider inline padding. There is no `--sm`.
+
 ## States
 
 - `:hover` (stronger border), `:focus`/`:focus-visible` (focus border and ring).

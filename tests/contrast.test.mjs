@@ -44,7 +44,7 @@ const textPairs = [
   ['danger-text', 'bg'],
   ['danger-text', 'surface-1'],
   ['on-danger', 'danger'],
-  // Inks of the solid tags.
+  // Inks of the filled tags and buttons.
   ['palette.black', 'success'],
   ['palette.black', 'warning'],
   ['palette.black', 'info'],

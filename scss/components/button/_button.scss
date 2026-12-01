@@ -1,19 +1,26 @@
 // Button (ITCSS Components). Contract and tokens: scss/components/button/README.md.
-// Default look is secondary; modifiers set tokens only: --primary, --quiet, --danger (look),
-// --lg (size), --icon (square icon-only), --square and --cut (shape; pill by default).
+// Default look is neutral (secondary); modifiers set tokens only: --accent, --success,
+// --warning, --danger, --info (tone: filled with it), --outline (only the border in the tone; the
+// accent without one), --quiet (no border, neutral), --lg (size; no --sm: buttons shrink only in
+// a compact density region), --icon (square icon-only), --square and --cut (shape; pill by
+// default).
+@use 'sass:map';
 @use '../../tools/component' as c;
 @use '../../tools/functions' as fn;
 @use '../../tools/mixins';
 
-// Public tokens and their defaults.
+// Public tokens and their defaults. `tone` tints the neutral hover and colors the tone looks;
+// `ink` is the text color on a tone fill.
 $tokens: (
+  tone: fn.token('accent'),
+  ink: fn.token('on-accent'),
   bg: transparent,
   fg: fn.token('text'),
   border-color: fn.token('border-strong'),
-  hover-bg: color-mix(in oklab, #{fn.token('accent')} 12%, transparent),
+  hover-bg: color-mix(in oklab, #{c.private(tone)} 12%, transparent),
   hover-fg: fn.token('text'),
-  hover-border-color: fn.token('accent'),
-  pressed-bg: color-mix(in oklab, #{fn.token('accent')} 22%, transparent),
+  hover-border-color: c.private(tone),
+  pressed-bg: color-mix(in oklab, #{c.private(tone)} 22%, transparent),
   height: fn.token('size-control'),
   padding-inline: fn.space(lg),
   gap: fn.space(sm),
@@ -21,37 +28,85 @@ $tokens: (
   border-width: fn.token('border-width-hairline'),
 );
 
-// Token values of each look modifier.
-$looks: (
-  primary: (
-    bg: fn.token('accent'),
-    fg: fn.token('on-accent'),
-    border-color: fn.token('accent'),
-    hover-bg: color-mix(in oklab, #{fn.token('accent')} 82%, #{fn.token('palette-white')}),
-    hover-fg: fn.token('on-accent'),
-    hover-border-color: color-mix(in oklab, #{fn.token('accent')} 82%, #{fn.token('palette-white')}),
-    pressed-bg: fn.token('accent-strong'),
+// Tone, ink, hover fill and pressed fill of each tone modifier. Hover lightens a fill under black
+// ink and darkens one under white ink, so the label keeps its contrast.
+$tones: (
+  accent: (
+    tone: fn.token('accent'),
+    ink: fn.token('on-accent'),
+    hover: color-mix(in oklab, #{c.private(tone)} 82%, #{fn.token('palette-white')}),
+    pressed: fn.token('accent-strong'),
   ),
-  quiet: (
-    border-color: transparent,
-    hover-bg: color-mix(in oklab, #{fn.token('text')} 8%, transparent),
-    hover-border-color: transparent,
-    pressed-bg: color-mix(in oklab, #{fn.token('text')} 14%, transparent),
+  success: (
+    tone: fn.token('success'),
+    ink: fn.token('palette-black'),
+    hover: color-mix(in oklab, #{c.private(tone)} 82%, #{fn.token('palette-white')}),
+    pressed: color-mix(in oklab, #{c.private(tone)} 82%, #{fn.token('text')}),
+  ),
+  warning: (
+    tone: fn.token('warning'),
+    ink: fn.token('palette-black'),
+    hover: color-mix(in oklab, #{c.private(tone)} 82%, #{fn.token('palette-white')}),
+    pressed: color-mix(in oklab, #{c.private(tone)} 82%, #{fn.token('text')}),
   ),
   danger: (
-    bg: fn.token('danger'),
-    fg: fn.token('on-danger'),
-    border-color: fn.token('danger'),
-    hover-bg: color-mix(in oklab, #{fn.token('danger')} 82%, #{fn.token('palette-black')}),
-    hover-fg: fn.token('on-danger'),
-    hover-border-color: color-mix(in oklab, #{fn.token('danger')} 82%, #{fn.token('palette-black')}),
-    pressed-bg: color-mix(in oklab, #{fn.token('danger')} 70%, #{fn.token('palette-black')}),
+    tone: fn.token('danger'),
+    ink: fn.token('on-danger'),
+    hover: color-mix(in oklab, #{c.private(tone)} 82%, #{fn.token('palette-black')}),
+    pressed: color-mix(in oklab, #{c.private(tone)} 70%, #{fn.token('palette-black')}),
+  ),
+  info: (
+    tone: fn.token('info'),
+    ink: fn.token('palette-black'),
+    hover: color-mix(in oklab, #{c.private(tone)} 82%, #{fn.token('palette-white')}),
+    pressed: color-mix(in oklab, #{c.private(tone)} 82%, #{fn.token('text')}),
   ),
 );
 
-// Token values of the size, icon and shape modifiers.
-$modifiers: (
+// Token values of the looks that combine with a tone; emitted after the tones, so they win.
+$looks: (
+  outline: (
+    bg: transparent,
+    fg: fn.token('text'),
+    border-color: c.private(tone),
+    hover-bg: color-mix(in oklab, #{c.private(tone)} 12%, transparent),
+    hover-fg: fn.token('text'),
+    hover-border-color: c.private(tone),
+    pressed-bg: color-mix(in oklab, #{c.private(tone)} 22%, transparent),
+  ),
+  quiet: (
+    bg: transparent,
+    fg: fn.token('text'),
+    border-color: transparent,
+    hover-bg: color-mix(in oklab, #{fn.token('text')} 8%, transparent),
+    hover-fg: fn.token('text'),
+    hover-border-color: transparent,
+    pressed-bg: color-mix(in oklab, #{fn.token('text')} 14%, transparent),
+  ),
+);
+
+// Token values of a tone modifier: the tone fills the button and its ink writes the label.
+@function _filled($tone) {
+  @return (
+    tone: map.get($tone, tone),
+    ink: map.get($tone, ink),
+    bg: c.private(tone),
+    fg: c.private(ink),
+    border-color: c.private(tone),
+    hover-bg: map.get($tone, hover),
+    hover-fg: c.private(ink),
+    hover-border-color: map.get($tone, hover),
+    pressed-bg: map.get($tone, pressed)
+  );
+}
+
+// Token values of each size modifier.
+$sizes: (
   lg: (height: fn.token('size-control-lg'), padding-inline: fn.space(xl)),
+);
+
+// Token values of the icon and shape modifiers.
+$modifiers: (
   icon: (padding-inline: 0),
   square: (radius: fn.token('radius-control')),
   cut: (radius: 0),
@@ -110,8 +165,16 @@ $modifiers: (
     block-size: fn.token('size-icon');
   }
 
+  @each $name, $tone in $tones {
+    @include c.modifier(button, $name, _filled($tone));
+  }
+
   @each $name, $look in $looks {
     @include c.modifier(button, $name, $look);
+  }
+
+  @each $name, $values in $sizes {
+    @include c.modifier(button, $name, $values);
   }
 
   @each $name, $values in $modifiers {

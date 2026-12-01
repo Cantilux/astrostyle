@@ -81,13 +81,89 @@ test('modifiers only set public tokens of their component', () => {
   }
 })
 
-test('the primary button uses the accent and its ink', () => {
-  assert.deepEqual(
-    {
-      bg: declarationsOf(css, '.ap-c-button--primary')['--ap-button-bg'],
-      fg: declarationsOf(css, '.ap-c-button--primary')['--ap-button-fg'],
-    },
-    { bg: 'var(--ap-accent)', fg: 'var(--ap-on-accent)' },
+const tones = ['accent', 'success', 'warning', 'danger', 'info']
+
+test('button tones fill the button with the tone and write the label in its ink', () => {
+  const inks = {
+    accent: 'on-accent',
+    success: 'palette-black',
+    warning: 'palette-black',
+    danger: 'on-danger',
+    info: 'palette-black',
+  }
+  for (const tone of tones) {
+    const modifier = declarationsOf(css, `.ap-c-button--${tone}`)
+    assert.equal(modifier['--ap-button-tone'], `var(--ap-${tone})`, tone)
+    assert.equal(modifier['--ap-button-ink'], `var(--ap-${inks[tone]})`, tone)
+    assert.equal(modifier['--ap-button-bg'], 'var(--_tone)', tone)
+    assert.equal(modifier['--ap-button-fg'], 'var(--_ink)', tone)
+  }
+  assert.equal(declarationsOf(css, '.ap-c-button--primary'), null)
+  assert.equal(
+    declarationsOf(css, '.ap-c-button')['--_hover-border-color'],
+    'var(--ap-button-hover-border-color, var(--_tone))',
+  )
+})
+
+test('--outline and --quiet come after the tones, so they win when combined', () => {
+  const order = rules(css)
+    .flatMap((rule) => rule.selectors)
+    .filter((selector) => /^\.ap-c-button--[a-z]+$/.test(selector))
+  for (const look of ['outline', 'quiet']) {
+    for (const tone of tones) {
+      assert.ok(order.indexOf(`.ap-c-button--${look}`) > order.indexOf(`.ap-c-button--${tone}`))
+    }
+  }
+  const outline = declarationsOf(css, '.ap-c-button--outline')
+  assert.equal(outline['--ap-button-bg'], 'transparent')
+  assert.equal(outline['--ap-button-fg'], 'var(--ap-text)')
+  assert.equal(outline['--ap-button-border-color'], 'var(--_tone)')
+})
+
+test('tag, callout, toast, progress and meter offer the same five tones', () => {
+  for (const name of ['tag', 'callout', 'toast', 'progress', 'meter']) {
+    for (const tone of tones) assert.ok(declarationsOf(css, `.ap-c-${name}--${tone}`), name + tone)
+  }
+  assert.deepEqual(declarationsOf(css, '.ap-c-progress--info'), {
+    '--ap-progress-fill': 'var(--ap-info)',
+  })
+})
+
+test('interactive controls grow with --lg and never get --sm', () => {
+  assert.deepEqual(declarationsOf(css, '.ap-c-button--lg'), {
+    '--ap-button-height': 'var(--ap-size-control-lg)',
+    '--ap-button-padding-inline': 'var(--ap-space-xl)',
+  })
+  assert.deepEqual(declarationsOf(css, '.ap-c-input--lg'), {
+    '--ap-input-height': 'var(--ap-size-control-lg)',
+    '--ap-input-padding-inline': 'var(--ap-space-lg)',
+  })
+  assert.deepEqual(declarationsOf(css, '.ap-c-pagination--lg'), {
+    '--ap-pagination-size': 'var(--ap-size-control-lg)',
+  })
+  for (const name of ['button', 'input', 'select', 'combobox', 'pagination', ...controls]) {
+    assert.equal(declarationsOf(css, `.ap-c-${name}--sm`), null, name)
+  }
+})
+
+test('non-interactive elements shrink with --sm', () => {
+  assert.equal(
+    declarationsOf(css, '.ap-c-tag--sm')['--ap-tag-padding-inline'],
+    'var(--ap-space-xs)',
+  )
+  assert.equal(
+    declarationsOf(css, '.ap-c-kbd--sm')['--ap-kbd-font-size'],
+    'calc(var(--ap-text-label-size) * var(--ap-font-scale))',
+  )
+  assert.equal(declarationsOf(css, '.ap-c-kbd')['font-size'], 'var(--_font-size)')
+  assert.equal(declarationsOf(css, '.ap-c-meter--sm')['--ap-meter-height'], 'var(--ap-space-xs)')
+  assert.equal(
+    declarationsOf(css, '.ap-c-progress--sm')['--ap-progress-height'],
+    'var(--ap-space-xs)',
+  )
+  assert.equal(
+    declarationsOf(css, '.ap-c-spinner--sm')['--ap-spinner-size'],
+    'var(--ap-size-icon-sm)',
   )
 })
 

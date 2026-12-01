@@ -14,4 +14,4 @@ Discrete pips filled up to a value, drawn with CSS only (no child elements). Doc
 
 - `--ap-meter-max` is the number of segments; `--ap-meter-value` the filled ones.
 - Keep `aria-valuenow`/`aria-valuemax` in sync with the two properties.
-- Modifiers: `--success`, `--warning`, `--danger` (fill color).
+- Modifiers: `--accent` (the default), `--success`, `--warning`, `--danger`, `--info` (fill color); `--sm` (4px tall instead of 8px).

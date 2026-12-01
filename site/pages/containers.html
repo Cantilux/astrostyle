@@ -7,7 +7,7 @@
 <section class="ap-o-stack ap-o-stack--gap-lg" aria-labelledby="dialog">
   <h2 class="ap-c-section-heading" id="dialog">Dialog <span class="ap-c-section-heading__index">01</span></h2>
   <div class="ap-o-cluster ap-o-cluster--gap-sm">
-    <button class="ap-c-button ap-c-button--primary" type="button" data-ap-dialog-open="k-jump">Open a dialog</button>
+    <button class="ap-c-button ap-c-button--accent" type="button" data-ap-dialog-open="k-jump">Open a dialog</button>
     <button class="ap-c-button" type="button" data-ap-dialog-open="k-static">Open a static dialog</button>
   </div>
   <p class="docs-note" id="k-dialog-output" aria-live="polite">Close a dialog: <code>ap:close</code> reports its return value here.</p>
@@ -22,7 +22,7 @@
     </div>
     <footer class="ap-c-dialog__footer">
       <button class="ap-c-button ap-c-button--quiet" type="button" data-ap-dialog-close value="cancel">Cancel</button>
-      <button class="ap-c-button ap-c-button--primary" type="button" data-ap-dialog-close value="jump">Jump</button>
+      <button class="ap-c-button ap-c-button--accent" type="button" data-ap-dialog-close value="jump">Jump</button>
     </footer>
   </dialog>
   <dialog class="ap-c-dialog" id="k-static" aria-labelledby="k-static-title" data-ap-dialog="static" data-docs-dialog-output="k-dialog-output">
@@ -73,7 +73,7 @@ jump.element.addEventListener('ap:close', (event) =&gt; console.log(event.detail
       </fieldset>
     </div>
     <footer class="ap-c-drawer__footer">
-      <button class="ap-c-button ap-c-button--primary" type="button" data-ap-dialog-close value="apply">Apply</button>
+      <button class="ap-c-button ap-c-button--accent" type="button" data-ap-dialog-close value="apply">Apply</button>
       <button class="ap-c-button ap-c-button--quiet" type="button" data-ap-dialog-close value="reset">Reset</button>
     </footer>
   </dialog>
@@ -193,7 +193,9 @@ jump.element.addEventListener('ap:close', (event) =&gt; console.log(event.detail
 <section class="ap-o-stack ap-o-stack--gap-lg" aria-labelledby="kbd">
   <h2 class="ap-c-section-heading" id="kbd">Keyboard key <span class="ap-c-section-heading__index">07</span></h2>
   <p>Press <kbd class="ap-c-kbd">Ctrl</kbd> + <kbd class="ap-c-kbd">K</kbd> to search, <kbd class="ap-c-kbd">Esc</kbd> to close, <kbd class="ap-c-kbd">↑</kbd> <kbd class="ap-c-kbd">↓</kbd> to move.</p>
-  <pre tabindex="0"><code>&lt;kbd class="ap-c-kbd"&gt;Ctrl&lt;/kbd&gt; + &lt;kbd class="ap-c-kbd"&gt;K&lt;/kbd&gt;</code></pre>
+  <p>Smaller caps with <code>--sm</code>: <kbd class="ap-c-kbd ap-c-kbd--sm">Tab</kbd> <kbd class="ap-c-kbd ap-c-kbd--sm">Enter</kbd>.</p>
+  <pre tabindex="0"><code>&lt;kbd class="ap-c-kbd"&gt;Ctrl&lt;/kbd&gt; + &lt;kbd class="ap-c-kbd"&gt;K&lt;/kbd&gt;
+&lt;kbd class="ap-c-kbd ap-c-kbd--sm"&gt;Tab&lt;/kbd&gt;</code></pre>
   {{tokens-kbd}}
 </section>
 

@@ -48,7 +48,7 @@
   const pages = createPagination(nav, { page: 1, count: 12 })
   nav.addEventListener('ap:page', (event) =&gt; loadPage(event.detail.page))
 &lt;/script&gt;</code></pre>
-  <p class="docs-note">The window keeps the same number of items while you page, so the control never jumps. Options: <code>siblings</code>, <code>boundaries</code>, <code>labels</code>. Cancel <code>ap:page</code> on links to route on the client.</p>
+  <p class="docs-note">The window keeps the same number of items while you page, so the control never jumps. Options: <code>siblings</code>, <code>boundaries</code>, <code>labels</code>. Cancel <code>ap:page</code> on links to route on the client. Add <code>ap-c-pagination ap-c-pagination--lg</code> to the <code>&lt;nav&gt;</code> for 48px links.</p>
   {{tokens-pagination}}
 </section>
 

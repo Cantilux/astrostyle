@@ -9,7 +9,7 @@ What a list, a panel or a search result shows when there is nothing to show: an 
   <svg class="ap-c-empty-state__icon" aria-hidden="true">…</svg>
   <h3 class="ap-c-empty-state__title" id="inbox-empty">No transmissions</h3>
   <p class="ap-c-empty-state__text">Nobody has hailed the ship in this cycle.</p>
-  <div class="ap-o-cluster"><button class="ap-c-button ap-c-button--primary" type="button">Open a channel</button></div>
+  <div class="ap-o-cluster"><button class="ap-c-button ap-c-button--accent" type="button">Open a channel</button></div>
 </section>
 ```
 

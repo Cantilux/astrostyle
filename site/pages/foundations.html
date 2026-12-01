@@ -47,3 +47,31 @@ import 'astrostyle/fonts.css'
   <h2 class="ap-c-section-heading" id="shape">Shapes and elevation <span class="ap-c-section-heading__index">06</span></h2>
   <div class="ap-o-grid">{{shapes}}</div>
 </section>
+
+<section class="ap-o-stack ap-o-stack--gap-lg" aria-labelledby="sizes">
+  <h2 class="ap-c-section-heading" id="sizes">Sizes and density <span class="ap-c-section-heading__index">07</span></h2>
+  <p>One scale, <code>sm</code>, <code>md</code> and <code>lg</code>, with <code>md</code> as the default. Interactive controls (buttons, inputs, selects, pagination) take <code>--lg</code> and are never shorter than 40px. Non-interactive elements (tags, key caps, meters, progress bars, spinners) also take <code>--sm</code>.</p>
+  <div class="ap-o-cluster">
+    <button class="ap-c-button ap-c-button--accent" type="button">Engage</button>
+    <button class="ap-c-button ap-c-button--accent ap-c-button--lg" type="button">Engage</button>
+    <span class="ap-c-tag ap-c-tag--accent ap-c-tag--sm">12</span>
+    <span class="ap-c-tag ap-c-tag--accent">12</span>
+    <kbd class="ap-c-kbd ap-c-kbd--sm">Esc</kbd>
+    <kbd class="ap-c-kbd">Esc</kbd>
+  </div>
+  <p>Controls shrink only inside a compact density region: <code>data-ap-density="compact"</code> on any element makes every control in its subtree 32px tall, still above the 24px WCAG 2.2 target size. Use it for dense tools, not for whole pages.</p>
+  <div class="ap-c-card ap-o-stack" data-ap-density="compact">
+    <div class="ap-o-cluster">
+      <button class="ap-c-button ap-c-button--accent" type="button">Engage</button>
+      <button class="ap-c-button" type="button">Hold</button>
+    </div>
+    <input class="ap-c-input" aria-label="Sector, compact" placeholder="Sector 7G">
+  </div>
+  <pre tabindex="0"><code>&lt;button class="ap-c-button ap-c-button--lg" type="button"&gt;Engage&lt;/button&gt;
+&lt;span class="ap-c-tag ap-c-tag--sm"&gt;12&lt;/span&gt;
+
+&lt;div data-ap-density="compact"&gt;…32px controls…&lt;/div&gt;
+
+// Sass: what a density region remaps, and new regions
+@use 'pkg:astrostyle' as ap with ($densities: (roomy: (control: control-lg)));</code></pre>
+</section>

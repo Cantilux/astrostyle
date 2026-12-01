@@ -1,6 +1,6 @@
 # Range
 
-A native range input with a pill track and a round thumb; the hit area stays 40px tall. Docs: `site/pages/forms.html`. Tokens: `$tokens` in `_range.scss`.
+A native range input with a pill track and a round thumb; the hit area stays 40px tall (32px in a compact density region). Docs: `site/pages/forms.html`. Tokens: `$tokens` in `_range.scss`.
 
 ## Markup
 

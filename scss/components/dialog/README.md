@@ -15,7 +15,7 @@ A native `<dialog>` centered over a dimmed page, with a header, a scrolling body
   <div class="ap-c-dialog__body"><p>The drive needs two cycles to cool down afterwards.</p></div>
   <footer class="ap-c-dialog__footer">
     <button class="ap-c-button ap-c-button--quiet" type="button" data-ap-dialog-close value="cancel">Cancel</button>
-    <button class="ap-c-button ap-c-button--primary" type="button" data-ap-dialog-close value="jump">Jump</button>
+    <button class="ap-c-button ap-c-button--accent" type="button" data-ap-dialog-close value="jump">Jump</button>
   </footer>
 </dialog>
 ```

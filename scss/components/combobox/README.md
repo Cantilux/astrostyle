@@ -21,7 +21,9 @@ const handle = createCombobox(select, { creatable: true, labels: { noResults: 'N
 
 ## What the script builds
 
-`div.ap-c-combobox` after the select, with `input.ap-c-input.ap-c-combobox__input[role=combobox]` (takes the select's id, `aria-describedby`, `aria-invalid`, `required`, `disabled`), `button.ap-c-combobox__toggle`, `div.ap-c-combobox__popup` (`ul.ap-c-combobox__listbox[role=listbox]` with `li.ap-c-combobox__option[role=option]`, `p.ap-c-combobox__empty`) and a polite live region announcing the result count.
+`div.ap-c-combobox` after the select, with `input.ap-c-input.ap-c-combobox__input[role=combobox]` (takes the select's id, its `ap-c-input--*` modifiers, `aria-describedby`, `aria-invalid`, `required`, `disabled`), `button.ap-c-combobox__toggle`, `div.ap-c-combobox__popup` (`ul.ap-c-combobox__listbox[role=listbox]` with `li.ap-c-combobox__option[role=option]`, `p.ap-c-combobox__empty`) and a polite live region announcing the result count.
+
+Sizes follow the select: the script copies its `ap-c-input--*` modifiers (such as `ap-c-input--lg`) to the input; a compact density region (`data-ap-density="compact"`) shrinks it to 32px.
 
 ## Behavior
 

@@ -26,6 +26,11 @@ $tones: (
   info: (tone: fn.token('info'), ink: fn.token('palette-black')),
 );
 
+// Token values of each size modifier.
+$sizes: (
+  sm: (padding-block: 0, padding-inline: fn.space(xs), gap: fn.space(xxs)),
+);
+
 // Emits `.ap-c-tag`, its icon and its modifiers.
 @mixin emit {
   #{c.component(tag)} {
@@ -56,4 +61,8 @@ $tones: (
   }
 
   @include c.modifier(tag, solid, (bg: c.private(tone), fg: c.private(ink)));
+
+  @each $name, $values in $sizes {
+    @include c.modifier(tag, $name, $values);
+  }
 }

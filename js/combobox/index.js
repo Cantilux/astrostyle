@@ -71,6 +71,10 @@ export function createCombobox(select, options = {}, env = {}) {
     spellcheck: 'false',
   })
   input.id = inputId
+  // Size modifiers of the input (`ap-c-input--lg`) set on the select carry over to the field.
+  for (const name of select.classList) {
+    if (name.startsWith('ap-c-input--')) input.classList.add(name)
+  }
   input.placeholder =
     options.placeholder ??
     (placeholderOption?.label || (placeholderOption?.textContent ?? '').trim() || '')

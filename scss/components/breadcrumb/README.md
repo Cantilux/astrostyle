@@ -18,4 +18,4 @@ The path from the top of a site to the current page, items joined by the Design 
 
 - A `<nav>` with an accessible name around an ordered list; the last item carries `aria-current="page"` (a link without `href`, or plain text in `ap-c-breadcrumb__link`).
 - Separators are generated content with empty alternative text, so screen readers skip them. Change them with `--ap-breadcrumb-separator` (a CSS string, e.g. `"›"`).
-- Links keep a 40px tall hit area; long paths wrap.
+- Links keep a 40px tall hit area (32px in a compact density region); long paths wrap.
