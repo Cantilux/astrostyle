@@ -1,0 +1,9 @@
+# Dependabot reads the Bun lockfile only with the bun ecosystem (npm_and_yarn cannot update
+# bun.lock). Security updates only: version update PRs stay off, as before this file existed.
+version: 2
+updates:
+  - package-ecosystem: 'bun'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 0
