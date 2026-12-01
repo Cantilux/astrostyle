@@ -18,7 +18,12 @@ $tokens: (
   radius: fn.token('radius-control'),
 );
 
-// Emits `.ap-c-input` and its states.
+// Token values of each size modifier (no --sm: inputs shrink only in a compact density region).
+$sizes: (
+  lg: (height: fn.token('size-control-lg'), padding-inline: fn.space(lg)),
+);
+
+// Emits `.ap-c-input`, its states and its size modifiers.
 @mixin emit {
   #{c.component(input)} {
     @include c.tokens(input, $tokens);
@@ -68,5 +73,9 @@ $tokens: (
       padding-block: fn.space(sm);
       resize: block;
     }
+  }
+
+  @each $name, $values in $sizes {
+    @include c.modifier(input, $name, $values);
   }
 }

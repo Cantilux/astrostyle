@@ -45,7 +45,8 @@
       <text x="60" y="24" fill="#130d1c" font-size="13" letter-spacing="2">04</text>
       <text x="60" y="70" fill="#130d1c" font-size="18" font-weight="700" letter-spacing="1">CONTROL SIZE</text>
       <text font-size="16">
-        <tspan x="400" y="62.0">Interactive controls are at least 40px tall at every size.</tspan>
+        <tspan x="400" y="50.0">Controls are at least 40px tall; 32px only inside</tspan>
+        <tspan x="400" y="74.0">a compact region (data-ap-density="compact").</tspan>
       </text>
     </g>
     <g transform="translate(0 608)" data-rule="5">

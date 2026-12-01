@@ -1,11 +1,14 @@
 // Token emission (ITCSS Generic): every design token as a custom property on the scope root,
-// plus one block per theme selectable with `data-ap-theme`.
+// plus one block per theme selectable with `data-ap-theme` and one per density region selectable
+// with `data-ap-density`.
 @use 'sass:map';
 @use '../settings/config';
+@use '../settings/scales';
 @use '../settings/themes';
 @use '../tools/registry';
 
-// Emits the theme-independent tokens and the default theme on the scope root, then every theme.
+// Emits the theme-independent tokens and the default theme on the scope root, then every theme
+// and every density region.
 @mixin emit {
   :where(#{config.$scope}) {
     @each $name, $value in registry.$root-tokens {
@@ -18,6 +21,12 @@
   @each $name, $theme in themes.$themes-values {
     #{registry.theme-selector($name)} {
       @include registry.theme-declarations($theme);
+    }
+  }
+
+  @each $name, $sizes in scales.$densities-values {
+    #{registry.density-selector($name)} {
+      @include registry.density-declarations($sizes);
     }
   }
 }

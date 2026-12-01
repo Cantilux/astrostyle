@@ -10,9 +10,15 @@ $tokens: (
   fg: fn.token('text'),
   border-color: fn.token('border-strong'),
   radius: fn.token('radius-control'),
+  font-size: calc(#{fn.token('text-data-size')} * #{fn.token('font-scale')}),
 );
 
-// Emits `.ap-c-kbd`.
+// Token values of each size modifier; the padding follows the font size.
+$sizes: (
+  sm: (font-size: calc(#{fn.token('text-label-size')} * #{fn.token('font-scale')})),
+);
+
+// Emits `.ap-c-kbd` and its size modifiers.
 @mixin emit {
   #{c.component(kbd)} {
     @include c.tokens(kbd, $tokens);
@@ -28,7 +34,12 @@ $tokens: (
     border-radius: c.private(radius);
     background-color: c.private(bg);
     color: c.private(fg);
+    font-size: c.private(font-size);
     line-height: 1.3;
     white-space: nowrap;
+  }
+
+  @each $name, $values in $sizes {
+    @include c.modifier(kbd, $name, $values);
   }
 }

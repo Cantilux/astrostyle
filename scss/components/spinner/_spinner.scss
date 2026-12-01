@@ -20,10 +20,14 @@ $_spectrum: conic-gradient(
   #{fn.token('palette-indigo')} 0
 );
 
-// Token values of the size and look modifiers.
-$modifiers: (
+// Token values of each size modifier.
+$sizes: (
   sm: (size: fn.token('size-icon-sm')),
   lg: (size: fn.token('size-control-lg'), thickness: fn.space(xs)),
+);
+
+// Token values of the look modifiers.
+$modifiers: (
   spectrum: (arc: $_spectrum),
 );
 
@@ -44,6 +48,10 @@ $modifiers: (
       currentcolor calc(100% - #{c.private(thickness)})
     );
     animation: #{config.$prefix}-spinner-turn c.private(duration) linear infinite;
+  }
+
+  @each $name, $values in $sizes {
+    @include c.modifier(spinner, $name, $values);
   }
 
   @each $name, $values in $modifiers {

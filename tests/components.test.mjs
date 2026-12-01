@@ -91,6 +91,44 @@ test('the primary button uses the accent and its ink', () => {
   )
 })
 
+test('interactive controls grow with --lg and never get --sm', () => {
+  assert.deepEqual(declarationsOf(css, '.ap-c-button--lg'), {
+    '--ap-button-height': 'var(--ap-size-control-lg)',
+    '--ap-button-padding-inline': 'var(--ap-space-xl)',
+  })
+  assert.deepEqual(declarationsOf(css, '.ap-c-input--lg'), {
+    '--ap-input-height': 'var(--ap-size-control-lg)',
+    '--ap-input-padding-inline': 'var(--ap-space-lg)',
+  })
+  assert.deepEqual(declarationsOf(css, '.ap-c-pagination--lg'), {
+    '--ap-pagination-size': 'var(--ap-size-control-lg)',
+  })
+  for (const name of ['button', 'input', 'select', 'combobox', 'pagination', ...controls]) {
+    assert.equal(declarationsOf(css, `.ap-c-${name}--sm`), null, name)
+  }
+})
+
+test('non-interactive elements shrink with --sm', () => {
+  assert.equal(
+    declarationsOf(css, '.ap-c-tag--sm')['--ap-tag-padding-inline'],
+    'var(--ap-space-xs)',
+  )
+  assert.equal(
+    declarationsOf(css, '.ap-c-kbd--sm')['--ap-kbd-font-size'],
+    'calc(var(--ap-text-label-size) * var(--ap-font-scale))',
+  )
+  assert.equal(declarationsOf(css, '.ap-c-kbd')['font-size'], 'var(--_font-size)')
+  assert.equal(declarationsOf(css, '.ap-c-meter--sm')['--ap-meter-height'], 'var(--ap-space-xs)')
+  assert.equal(
+    declarationsOf(css, '.ap-c-progress--sm')['--ap-progress-height'],
+    'var(--ap-space-xs)',
+  )
+  assert.equal(
+    declarationsOf(css, '.ap-c-spinner--sm')['--ap-spinner-size'],
+    'var(--ap-size-icon-sm)',
+  )
+})
+
 test('every control shows a keyboard focus style and a disabled state', () => {
   const selectors = rules(css)
     .filter((rule) => rule.layer === 'astrostyle.components')

@@ -15,3 +15,4 @@ A native `<select>` drawn like an input, with a chevron that follows the theme. 
 
 - Always combined with `ap-c-input`, which provides box, colors and states; `ap-c-select` adds the chevron and its padding (emitted after the input).
 - `:disabled` shows a not-allowed cursor; other states come from the input.
+- Sizes come from the input too: `ap-c-input--lg` makes it 48px tall, a compact density region 32px.

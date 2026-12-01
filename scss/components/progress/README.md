@@ -15,5 +15,5 @@ A native `<progress>` drawn as a continuous pill bar; without a value it is inde
 
 - Native semantics: `value` and `max` are announced by screen readers; the text inside is the fallback for old browsers. Remove `value` (not `value="0"`) to make it indeterminate.
 - Give it an accessible name: a `<label>`, `aria-label` or `aria-labelledby`.
-- Modifiers: `--success`, `--warning`, `--danger` (fill color).
+- Modifiers: `--success`, `--warning`, `--danger` (fill color); `--sm` (4px tall instead of 8px).
 - The sweep lasts `--ap-progress-duration` (default 5 × `--ap-duration-slow`); set it, or the duration tokens, to `0s` to stop it.

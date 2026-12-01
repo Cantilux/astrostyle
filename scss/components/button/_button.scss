@@ -1,6 +1,7 @@
 // Button (ITCSS Components). Contract and tokens: scss/components/button/README.md.
 // Default look is secondary; modifiers set tokens only: --primary, --quiet, --danger (look),
-// --lg (size), --icon (square icon-only), --square and --cut (shape; pill by default).
+// --lg (size; no --sm: buttons shrink only in a compact density region), --icon (square
+// icon-only), --square and --cut (shape; pill by default).
 @use '../../tools/component' as c;
 @use '../../tools/functions' as fn;
 @use '../../tools/mixins';
@@ -49,9 +50,13 @@ $looks: (
   ),
 );
 
-// Token values of the size, icon and shape modifiers.
-$modifiers: (
+// Token values of each size modifier.
+$sizes: (
   lg: (height: fn.token('size-control-lg'), padding-inline: fn.space(xl)),
+);
+
+// Token values of the icon and shape modifiers.
+$modifiers: (
   icon: (padding-inline: 0),
   square: (radius: fn.token('radius-control')),
   cut: (radius: 0),
@@ -112,6 +117,10 @@ $modifiers: (
 
   @each $name, $look in $looks {
     @include c.modifier(button, $name, $look);
+  }
+
+  @each $name, $values in $sizes {
+    @include c.modifier(button, $name, $values);
   }
 
   @each $name, $values in $modifiers {

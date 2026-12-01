@@ -36,7 +36,7 @@
   &lt;input class="ap-c-input" id="course" aria-describedby="course-hint"&gt;
   &lt;p class="ap-c-field__hint" id="course-hint"&gt;Sector or coordinates.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
-  <p class="docs-note">Errors: set <code>aria-invalid="true"</code> on the control and point <code>aria-describedby</code> at the <code>ap-c-field__error</code> text.</p>
+  <p class="docs-note">Errors: set <code>aria-invalid="true"</code> on the control and point <code>aria-describedby</code> at the <code>ap-c-field__error</code> text. <code>ap-c-input--lg</code> makes an input, a select or a combobox 48px tall; there is no <code>--sm</code> outside a <a href="foundations.html#sizes">compact density region</a>.</p>
   {{tokens-field}}
   {{tokens-input}}
 </section>
@@ -148,6 +148,6 @@
   <pre tabindex="0"><code>&lt;div class="ap-c-meter ap-c-meter--danger" role="meter" aria-label="Hull"
      aria-valuemin="0" aria-valuemax="8" aria-valuenow="3"
      style="--ap-meter-value: 3; --ap-meter-max: 8"&gt;&lt;/div&gt;</code></pre>
-  <p class="docs-note">Keep <code>aria-valuenow</code>/<code>aria-valuemax</code> in sync with the two custom properties. Modifiers: <code>--success</code>, <code>--warning</code>, <code>--danger</code>.</p>
+  <p class="docs-note">Keep <code>aria-valuenow</code>/<code>aria-valuemax</code> in sync with the two custom properties. Modifiers: <code>--success</code>, <code>--warning</code>, <code>--danger</code>; <code>--sm</code> halves the height.</p>
   {{tokens-meter}}
 </section>

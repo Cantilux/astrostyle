@@ -1,5 +1,6 @@
 // Range (ITCSS Components): a native range input with a pill track and a round thumb, keeping a
-// 40px tall hit area. Contract and tokens: scss/components/range/README.md.
+// control-tall hit area (40px, 32px in a compact density region). Contract and tokens:
+// scss/components/range/README.md.
 @use '../../tools/component' as c;
 @use '../../tools/functions' as fn;
 @use '../../tools/mixins';

@@ -24,11 +24,11 @@
 > [!IMPORTANT]
 > **🛰️ Engines warming up.**
 >
-> **In place:** design tokens, light and dark themes, the Design Guide fonts that may be redistributed, the reset, element defaults, layout objects (stack, cluster, grid, sidebar, switcher, frame, container), utilities and the Sass toolbox.
+> **In place:** design tokens, light and dark themes, a `sm`/`md`/`lg` size scale with compact density regions, the Design Guide fonts that may be redistributed, the reset, element defaults, layout objects (stack, cluster, grid, sidebar, switcher, frame, container), utilities and the Sass toolbox.
 >
 > **Components:** buttons, button groups, fields, inputs, selects, a searchable combobox, checkboxes, radios, switches, ranges, segmented meters, breadcrumbs, pagination, tabs, tags, callouts, progress bars, spinners, empty states, toasts, dialogs, drawers, accordions, tooltips, menus, tables, lists, dividers, key caps, skeletons, and the Design Guide's own blocks: mastheads, section headings, subheadings, windows, cards, tabbed boxes, segment bars, swatches and textured surfaces.
 >
-> **Next:** the road to `1.0.0`, one [milestone](https://github.com/Cantilux/astrostyle/milestones) per minor version: test infrastructure, size and tone scales, utilities, icons, more form, navigation and content components, then the API freeze, an accessibility audit, the browser matrix and a customization guide. The full list is in the [roadmap](https://github.com/Cantilux/astrostyle/issues/94). Until then, minor versions may still change the API.
+> **Next:** the road to `1.0.0`, one [milestone](https://github.com/Cantilux/astrostyle/milestones) per minor version: the tone scale, utilities, icons, more form, navigation and content components, then the API freeze, an accessibility audit, the browser matrix and a customization guide. The full list is in the [roadmap](https://github.com/Cantilux/astrostyle/issues/94). Until then, minor versions may still change the API.
 
 > [!NOTE]
 > astrostyle is an independent production by Enrico Cantile and is not affiliated with Crescent Chimera. It is published under the [ASTROPRISMA Third Party License](https://www.astroprisma.com/license).
@@ -400,7 +400,7 @@ The house rules, illustrated. Each image has an expandable text version below it
 - Breakpoints in `em`.
 - Logical properties (`inline-size`, `margin-block`, `padding-inline`) instead of physical ones.
 - Right to left works with `dir="rtl"` alone: what logical properties cannot express (chevrons, translations, gradient angles, arrow keys) mirrors through `:dir(rtl)` or the computed `direction`. The [Right to left page](https://cantilux.github.io/astrostyle/rtl.html) shows it, `tests/browser/rtl.browser.mjs` checks it.
-- Interactive controls are at least 40px tall at every size.
+- Interactive controls are at least 40px tall and take `--lg` but never `--sm`; only inside a compact density region (`data-ap-density="compact"`) do they shrink to 32px, still above the 24px WCAG 2.2 target size. Non-interactive elements (tags, key caps, meters, progress bars, spinners) take `--sm`.
 
 </details>
 

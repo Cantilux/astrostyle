@@ -16,7 +16,12 @@ $tokens: (
   gap-color: fn.token('text-subtle'),
 );
 
-// Emits `.ap-c-pagination` and its elements.
+// Token values of each size modifier (no --sm: links shrink only in a compact density region).
+$sizes: (
+  lg: (size: fn.token('size-control-lg')),
+);
+
+// Emits `.ap-c-pagination`, its elements and its size modifiers.
 @mixin emit {
   #{c.component(pagination)} {
     @include c.tokens(pagination, $tokens);
@@ -86,5 +91,9 @@ $tokens: (
     justify-content: center;
     min-inline-size: c.private(size);
     color: c.private(gap-color);
+  }
+
+  @each $name, $values in $sizes {
+    @include c.modifier(pagination, $name, $values);
   }
 }

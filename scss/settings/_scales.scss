@@ -9,10 +9,12 @@ $space-values: map.merge(
   $space
 );
 
-// Control, icon and layout sizes, emitted in rem. Controls never go below 40px.
+// Control, icon and layout sizes, emitted in rem. Controls are `control` tall (`control-lg` with
+// their `--lg` modifier); `control-sm` is reached only inside a compact density region.
 $size: () !default;
 $size-values: map.merge(
   (
+    control-sm: 32px,
     control: 40px,
     control-lg: 48px,
     icon-sm: 16px,
@@ -28,6 +30,12 @@ $size-values: map.merge(
   ),
   $size
 );
+
+// Density regions, selected with `data-ap-density="<name>"`: inside one, each listed size token
+// takes the value of another size token, e.g. (compact: (control: control-sm)) shrinks every
+// control to 32px, above the 24px WCAG 2.2 target size.
+$densities: () !default;
+$densities-values: map.deep-merge((compact: (control: control-sm)), $densities);
 
 // Aspect ratios offered by the frame object.
 $ratios: () !default;

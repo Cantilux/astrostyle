@@ -19,7 +19,7 @@ Action control in the Design Guide's pill shape. Docs and live states: `site/pag
 | `--primary` | Accent fill, `on-accent` ink |
 | `--quiet` | No border, subtle hover |
 | `--danger` | Danger fill, `on-danger` ink |
-| `--lg` | 48px tall |
+| `--lg` | 48px tall (there is no `--sm`: inside `data-ap-density="compact"` the default button is 32px) |
 | `--icon` | Square, no inline padding (icon only) |
 | `--square` | `radius-control` corners |
 | `--cut` | Pixel-cut corners, no radius |

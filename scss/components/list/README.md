@@ -20,6 +20,6 @@ Rows of related items split by hairlines, each with optional meta text on the en
 ## Rules
 
 - Use `<ul>` or `<ol>`; markers are removed.
-- A row with an `ap-c-list__link` (`<a href>` or `<button>`) gives it the whole row, a 40px target, the hover tint and the focus ring. One link per row.
+- A row with an `ap-c-list__link` (`<a href>` or `<button>`) gives it the whole row, a 40px target (32px in a compact density region), the hover tint and the focus ring. One link per row.
 - `aria-current` on a link marks the current item (navigation lists).
 - Meta text wraps under the label on narrow rows.

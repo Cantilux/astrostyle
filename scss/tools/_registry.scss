@@ -211,6 +211,20 @@
   @return ':where(#{config.$scope}#{$attribute}, #{config.$scope} #{$attribute})';
 }
 
+// Selector of a density region: the scope root or any descendant carrying `data-ap-density`.
+@function density-selector($name) {
+  $attribute: "[data-#{config.$prefix}-density='#{$name}']";
+
+  @return ':where(#{config.$scope}#{$attribute}, #{config.$scope} #{$attribute})';
+}
+
+// Emits the size tokens a density remaps, each pointing at the size token that replaces it.
+@mixin density-declarations($sizes) {
+  @each $key, $value in $sizes {
+    --#{config.$prefix}-size-#{$key}: #{css-var('size-#{$value}')};
+  }
+}
+
 // Emits `color-scheme` and every semantic custom property of `$theme`.
 @mixin theme-declarations($theme) {
   @if map.has-key($theme, color-scheme) {
@@ -238,6 +252,18 @@ $known-tokens: map.keys($root-tokens);
 
     @if $key != color-scheme and not list.index($known-tokens, $key) {
       $known-tokens: list.append($known-tokens, $key, $separator: comma);
+    }
+  }
+}
+
+@each $name, $sizes in scales.$densities-values {
+  @each $key, $value in $sizes {
+    @if not map.has-key(scales.$size-values, $key) {
+      @error 'astrostyle: density `#{$name}` remaps the unknown size `#{$key}`.';
+    }
+
+    @if not map.has-key(scales.$size-values, $value) {
+      @error 'astrostyle: density `#{$name}` points `#{$key}` at the unknown size `#{$value}`.';
     }
   }
 }

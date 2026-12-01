@@ -74,6 +74,12 @@ test('the select is hidden and the combobox takes its id, label and description'
   assert.equal(input.getAttribute('aria-controls'), listbox.id)
 })
 
+test('the input takes the size modifiers of the select', () => {
+  document.querySelector('select').className = 'ap-c-input ap-c-input--lg ap-c-select'
+  const { input } = setup()
+  assert.deepEqual([...input.classList], ['ap-c-input', 'ap-c-combobox__input', 'ap-c-input--lg'])
+})
+
 test('typing filters the options and opens the popup with a result count', () => {
   const { input, listbox, popup, handle } = setup()
   type(input, 'he')
