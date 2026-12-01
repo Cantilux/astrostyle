@@ -14,11 +14,13 @@ $tokens: (
   height: fn.space(sm),
 );
 
-// Fill color of each status modifier.
-$statuses: (
+// Fill color of each tone modifier (the accent is also the default).
+$tones: (
+  accent: fn.token('accent'),
   success: fn.token('success'),
   warning: fn.token('warning'),
   danger: fn.token('danger'),
+  info: fn.token('info'),
 );
 
 // Token values of each size modifier.
@@ -26,7 +28,7 @@ $sizes: (
   sm: (height: fn.space(xs)),
 );
 
-// Emits `.ap-c-meter`, its status and its size modifiers.
+// Emits `.ap-c-meter`, its tone and its size modifiers.
 @mixin emit {
   #{c.component(meter)} {
     @include c.tokens(meter, $tokens);
@@ -56,7 +58,7 @@ $sizes: (
     }
   }
 
-  @each $name, $color in $statuses {
+  @each $name, $color in $tones {
     @include c.modifier(meter, $name, (fill: $color));
   }
 

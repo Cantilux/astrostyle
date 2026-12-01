@@ -18,7 +18,7 @@
       <text x="60" y="70" fill="#f0eee8" font-size="18" font-weight="700" letter-spacing="1">BEM NAMESPACES</text>
       <text font-size="16">
         <tspan x="400" y="38.0">BEM with ITCSS namespaces: .ap-c-button,</tspan>
-        <tspan x="400" y="62.0">.ap-c-button__icon, .ap-c-button--primary, .ap-o-stack,</tspan>
+        <tspan x="400" y="62.0">.ap-c-button__icon, .ap-c-button--accent, .ap-o-stack,</tspan>
         <tspan x="400" y="86.0">.ap-u-truncate.</tspan>
       </text>
     </g>

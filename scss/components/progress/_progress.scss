@@ -14,11 +14,13 @@ $tokens: (
   duration: calc(#{fn.token('duration-slow')} * 5),
 );
 
-// Fill color of each status modifier.
-$statuses: (
+// Fill color of each tone modifier (the accent is also the default).
+$tones: (
+  accent: fn.token('accent'),
   success: fn.token('success'),
   warning: fn.token('warning'),
   danger: fn.token('danger'),
+  info: fn.token('info'),
 );
 
 // Token values of each size modifier.
@@ -32,7 +34,7 @@ $sizes: (
   background-color: c.private(fill);
 }
 
-// Emits `.ap-c-progress`, its parts, the indeterminate sweep, the status and size modifiers.
+// Emits `.ap-c-progress`, its parts, the indeterminate sweep, the tone and size modifiers.
 @mixin emit {
   #{c.component(progress)} {
     @include c.tokens(progress, $tokens);
@@ -74,7 +76,7 @@ $sizes: (
     }
   }
 
-  @each $name, $color in $statuses {
+  @each $name, $color in $tones {
     @include c.modifier(progress, $name, (fill: $color));
   }
 
