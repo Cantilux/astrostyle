@@ -70,8 +70,9 @@
       <text x="60" y="24" fill="#f0eee8" font-size="13" letter-spacing="2">06</text>
       <text x="60" y="70" fill="#f0eee8" font-size="18" font-weight="700" letter-spacing="1">DATA ATTRIBUTES</text>
       <text font-size="16">
-        <tspan x="400" y="50.0">data-ap-* attributes are JavaScript hooks and are never</tspan>
-        <tspan x="400" y="74.0">styled. Themes use data-ap-theme.</tspan>
+        <tspan x="400" y="38.0">data-ap-* attributes are JavaScript hooks and are never</tspan>
+        <tspan x="400" y="62.0">styled, except data-ap-theme (themes) and data-ap-density</tspan>
+        <tspan x="400" y="86.0">(density regions).</tspan>
       </text>
     </g>
     <g transform="translate(0 880)" data-rule="7">

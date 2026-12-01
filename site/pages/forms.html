@@ -36,7 +36,7 @@
   &lt;input class="ap-c-input" id="course" aria-describedby="course-hint"&gt;
   &lt;p class="ap-c-field__hint" id="course-hint"&gt;Sector or coordinates.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
-  <p class="docs-note">Errors: set <code>aria-invalid="true"</code> on the control and point <code>aria-describedby</code> at the <code>ap-c-field__error</code> text. <code>ap-c-input--lg</code> makes an input, a select or a combobox 48px tall; there is no <code>--sm</code> outside a <a href="foundations.html#sizes">compact density region</a>.</p>
+  <p class="docs-note">Errors: set <code>aria-invalid="true"</code> on the control and point <code>aria-describedby</code> at the <code>ap-c-field__error</code> text. <code>ap-c-input--lg</code> makes an input, a select or a combobox 48px tall; there is no <code class="docs-token">--sm</code> outside a <a href="foundations.html#sizes">compact density region</a>.</p>
   {{tokens-field}}
   {{tokens-input}}
 </section>
@@ -144,10 +144,13 @@
     <div class="ap-o-stack ap-o-stack--gap-xs"><span class="ap-u-text-label" id="m-hull">Hull 3 / 8</span><div class="ap-c-meter ap-c-meter--danger" role="meter" aria-labelledby="m-hull" aria-valuemin="0" aria-valuemax="8" aria-valuenow="3" style="--ap-meter-value: 3; --ap-meter-max: 8"></div></div>
     <div class="ap-o-stack ap-o-stack--gap-xs"><span class="ap-u-text-label" id="m-fuel">Fuel 12 / 20</span><div class="ap-c-meter" role="meter" aria-labelledby="m-fuel" aria-valuemin="0" aria-valuemax="20" aria-valuenow="12" style="--ap-meter-value: 12; --ap-meter-max: 20"></div></div>
     <div class="ap-o-stack ap-o-stack--gap-xs"><span class="ap-u-text-label" id="m-shield">Shields 5 / 5</span><div class="ap-c-meter ap-c-meter--success" role="meter" aria-labelledby="m-shield" aria-valuemin="0" aria-valuemax="5" aria-valuenow="5" style="--ap-meter-value: 5; --ap-meter-max: 5"></div></div>
+    <div class="ap-o-stack ap-o-stack--gap-xs"><span class="ap-u-text-label" id="m-heat">Heat 6 / 10</span><div class="ap-c-meter ap-c-meter--warning" role="meter" aria-labelledby="m-heat" aria-valuemin="0" aria-valuemax="10" aria-valuenow="6" style="--ap-meter-value: 6; --ap-meter-max: 10"></div></div>
+    <div class="ap-o-stack ap-o-stack--gap-xs"><span class="ap-u-text-label" id="m-scan">Scanners 4 / 6</span><div class="ap-c-meter ap-c-meter--info" role="meter" aria-labelledby="m-scan" aria-valuemin="0" aria-valuemax="6" aria-valuenow="4" style="--ap-meter-value: 4; --ap-meter-max: 6"></div></div>
+    <div class="ap-o-stack ap-o-stack--gap-xs"><span class="ap-u-text-label" id="m-ammo">Ammo 7 / 12, small</span><div class="ap-c-meter ap-c-meter--accent ap-c-meter--sm" role="meter" aria-labelledby="m-ammo" aria-valuemin="0" aria-valuemax="12" aria-valuenow="7" style="--ap-meter-value: 7; --ap-meter-max: 12"></div></div>
   </div>
   <pre tabindex="0"><code>&lt;div class="ap-c-meter ap-c-meter--danger" role="meter" aria-label="Hull"
      aria-valuemin="0" aria-valuemax="8" aria-valuenow="3"
      style="--ap-meter-value: 3; --ap-meter-max: 8"&gt;&lt;/div&gt;</code></pre>
-  <p class="docs-note">Keep <code>aria-valuenow</code>/<code>aria-valuemax</code> in sync with the two custom properties. Tones: <code>--accent</code> (default), <code>--success</code>, <code>--warning</code>, <code>--danger</code>, <code>--info</code>; <code>--sm</code> halves the height.</p>
+  <p class="docs-note">Keep <code>aria-valuenow</code>/<code>aria-valuemax</code> in sync with the two custom properties. Tones: <code class="docs-token">--accent</code> (default), <code class="docs-token">--success</code>, <code class="docs-token">--warning</code>, <code class="docs-token">--danger</code>, <code class="docs-token">--info</code>; <code class="docs-token">--sm</code> halves the height.</p>
   {{tokens-meter}}
 </section>

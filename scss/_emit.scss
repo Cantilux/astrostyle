@@ -29,7 +29,7 @@
 // everything but components (for per-component files); `$components` overrides the configured
 // selection. The layer order is always declared first.
 @mixin emit($core: true, $components: config.$components) {
-  /* stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer */
+  // stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer
   @layer #{registry.layer-names()};
 
   @if $core {
@@ -37,14 +37,14 @@
   }
 
   @if list.length(components.selected($components)) > 0 {
-    /* stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer */
+    // stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer
     @layer #{config.$layer}.components {
       @include components.emit($components);
     }
   }
 
   @if $core and config.$emit-utilities {
-    /* stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer */
+    // stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer
     @layer #{config.$layer}.utilities {
       @include visually-hidden.emit;
       @include text-utilities.emit;
@@ -55,7 +55,7 @@
 
 // Generic, Elements and Objects layers.
 @mixin _core-before-components {
-  /* stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer */
+  // stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer
   @layer #{config.$layer}.generic {
     @include tokens.emit;
     @include box-sizing.emit;
@@ -63,7 +63,7 @@
   }
 
   @if config.$emit-elements {
-    /* stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer */
+    // stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer
     @layer #{config.$layer}.elements {
       @include page.emit;
       @include headings.emit;
@@ -77,7 +77,7 @@
   }
 
   @if config.$emit-objects {
-    /* stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer */
+    // stylelint-disable-next-line layer-name-pattern -- names come from the configurable $layer
     @layer #{config.$layer}.objects {
       @include container.emit;
       @include stack.emit;
