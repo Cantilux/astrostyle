@@ -162,6 +162,12 @@
   overflow-wrap: anywhere;
 }
 
+// A short code name (a modifier such as `--sm`) kept on one line: browsers may break after a
+// hyphen, which would split it.
+.docs-token {
+  white-space: nowrap;
+}
+
 .docs-note {
   color: ap.token('text-muted');
 }
