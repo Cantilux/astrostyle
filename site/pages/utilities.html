@@ -38,21 +38,39 @@
   </div>
 </section>
 
+<section class="ap-o-stack ap-o-stack--gap-lg" aria-labelledby="spacing">
+  <h2 class="ap-c-section-heading" id="spacing">Spacing <span class="ap-c-section-heading__index">05</span></h2>
+  <p>Margins and paddings from the space scale: <code>ap-u-&lt;m|p&gt;&lt;side&gt;-&lt;step&gt;</code>, with a variant at every breakpoint (<code>ap-u-px-lg@md</code>).</p>
+  <div class="ap-o-cluster">
+    <div class="docs-space ap-u-p-xs"><code class="docs-box ap-u-block">p-xs</code></div>
+    <div class="docs-space ap-u-p-md"><code class="docs-box ap-u-block">p-md</code></div>
+    <div class="docs-space ap-u-p-xl"><code class="docs-box ap-u-block">p-xl</code></div>
+    <div class="docs-space ap-u-p-xs ap-u-ps-xxl"><code class="docs-box ap-u-block">p-xs ps-xxl</code></div>
+    <div class="docs-space ap-u-p-xs ap-u-p-xl@md"><code class="docs-box ap-u-block">p-xs p-xl@md</code></div>
+  </div>
+  <div class="ap-o-stack ap-o-stack--gap-sm">
+    <p><code>m</code> or <code>p</code>: margin or padding.</p>
+    <p>Side: none for every side, <code>x</code> inline, <code>y</code> block, <code>t</code> and <code>b</code> block start and end, <code>s</code> and <code>e</code> inline start and end. They are logical properties, so <code>s</code> and <code>e</code> swap sides in right-to-left text.</p>
+    <p>Step: <code>0</code>, <code>xxs</code> to <code>xxl</code> and any step you add to <code>$space</code>; margins also take <code>auto</code> (<code>ap-u-mx-auto</code> centers a block).</p>
+  </div>
+  <p class="docs-note">A single side or axis wins over all sides: <code>ap-u-p-md ap-u-pt-0</code> drops only the top padding.</p>
+</section>
+
 <section class="ap-o-stack ap-o-stack--gap-lg" aria-labelledby="api">
-  <h2 class="ap-c-section-heading" id="api">Your own utilities <span class="ap-c-section-heading__index">05</span></h2>
+  <h2 class="ap-c-section-heading" id="api">Your own utilities <span class="ap-c-section-heading__index">06</span></h2>
   <p>With Sass, <code>ap.utilities()</code> generates helper classes from a map, in the same utilities layer and with the same mobile-first variants. Each entry names a utility; its classes are <code>ap-u-&lt;class&gt;-&lt;value&gt;</code>.</p>
   <pre tabindex="0"><code>@use 'pkg:astrostyle' as ap;
 @include ap.emit;
 
 @include ap.utilities((
   gap: (property: gap, values: (sm: ap.space(sm), lg: ap.space(lg)), responsive: true),
-  px: (property: (padding-inline-start, padding-inline-end), values: (0: 0, md: ap.space(md))),
+  fade: (property: opacity, values: (50: 0.5, 75: 0.75)),
   overflow: (property: overflow, values: (auto, hidden), responsive: (md, lg)),
   shadow: (property: box-shadow, values: (null: ap.token(elevation-raised))),
 ));
 
 // .ap-u-gap-sm  .ap-u-gap-lg  .ap-u-gap-sm@sm … .ap-u-gap-lg@xl
-// .ap-u-px-0  .ap-u-px-md  .ap-u-overflow-auto  .ap-u-overflow-hidden@md  .ap-u-shadow</code></pre>
+// .ap-u-fade-50  .ap-u-fade-75  .ap-u-overflow-auto  .ap-u-overflow-hidden@md  .ap-u-shadow</code></pre>
   <div class="ap-o-stack ap-o-stack--gap-sm">
     <p><code>property</code>: one CSS property, or a list that all take the value.</p>
     <p><code>values</code>: a map of names to values, or a list of values that are also their names. A <code>null</code> name gives the class alone.</p>

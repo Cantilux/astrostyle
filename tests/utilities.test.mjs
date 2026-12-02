@@ -41,6 +41,51 @@ test('the focusable visually-hidden variant reappears on focus', () => {
   )
 })
 
+test('spacing utilities set logical margins and paddings from the space scale', () => {
+  const sides = {
+    '': '',
+    x: '-inline',
+    y: '-block',
+    t: '-block-start',
+    b: '-block-end',
+    s: '-inline-start',
+    e: '-inline-end',
+  }
+  for (const [side, suffix] of Object.entries(sides)) {
+    for (const [letter, property] of [
+      ['m', 'margin'],
+      ['p', 'padding'],
+    ]) {
+      const prop = `${property}${suffix}`
+      assert.deepEqual(declarationsOf(css, `.ap-u-${letter}${side}-0`), { [prop]: '0' })
+      for (const step of ['xxs', 'xs', 'sm', 'md', 'lg', 'xl', 'xxl']) {
+        assert.deepEqual(declarationsOf(css, `.ap-u-${letter}${side}-${step}`), {
+          [prop]: `var(--ap-space-${step})`,
+        })
+      }
+    }
+    assert.deepEqual(declarationsOf(css, `.ap-u-m${side}-auto`), { [`margin${suffix}`]: 'auto' })
+    assert.equal(declarationsOf(css, `.ap-u-p${side}-auto`), null)
+  }
+})
+
+test('a single side or axis comes after the wider spacing class, and variants after both', () => {
+  const order = rules(css).flatMap((rule) => rule.selectors)
+  const at = (selector) => order.indexOf(selector)
+  assert.ok(at('.ap-u-p-md') < at('.ap-u-px-0'))
+  assert.ok(at('.ap-u-px-0') < at('.ap-u-ps-lg'))
+  assert.ok(at('.ap-u-m-md') < at('.ap-u-mt-0'))
+  assert.ok(at('.ap-u-mt-0') < at('.ap-u-m-xl\\@sm'))
+  assert.ok(at('.ap-u-m-xl\\@sm') < at('.ap-u-mt-0\\@md'))
+})
+
+test('spacing utilities follow steps added to the space scale', () => {
+  const custom = compileConfigured('$space: (huge: 64px)')
+  assert.deepEqual(declarationsOf(custom, '.ap-u-py-huge\\@lg'), {
+    'padding-block': 'var(--ap-space-huge)',
+  })
+})
+
 // Compiles `@include ap.utilities(<map>)` after the configured `@use`.
 const custom = (map, config = '') =>
   compileFixture(
