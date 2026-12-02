@@ -24,6 +24,7 @@
 @use 'utilities/text' as text-utilities;
 @use 'utilities/display';
 @use 'utilities/spacing';
+@use 'utilities/flex';
 @use 'components';
 
 // Emits the framework. Include it once, at the root of a stylesheet. `$core: false` leaves out
@@ -51,6 +52,7 @@
       @include text-utilities.emit;
       @include display.emit;
       @include spacing.emit;
+      @include flex.emit;
     }
   }
 }

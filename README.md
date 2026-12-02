@@ -24,7 +24,7 @@
 > [!IMPORTANT]
 > **🛰️ Engines warming up.**
 >
-> **In place:** design tokens, light and dark themes, a `sm`/`md`/`lg` size scale with compact density regions, five tones (accent, success, warning, danger, info) shared by every toned component, the Design Guide fonts that may be redistributed, the reset, element defaults, layout objects (stack, cluster, grid, sidebar, switcher, frame, container), utilities (text roles, truncation, visually hidden, responsive display, spacing) and the Sass toolbox.
+> **In place:** design tokens, light and dark themes, a `sm`/`md`/`lg` size scale with compact density regions, five tones (accent, success, warning, danger, info) shared by every toned component, the Design Guide fonts that may be redistributed, the reset, element defaults, layout objects (stack, cluster, grid, sidebar, switcher, frame, container), utilities (text roles, truncation, visually hidden, responsive display, spacing, flex and alignment) and the Sass toolbox.
 >
 > **Components:** buttons, button groups, fields, inputs, selects, a searchable combobox, checkboxes, radios, switches, ranges, segmented meters, breadcrumbs, pagination, tabs, tags, callouts, progress bars, spinners, empty states, toasts, dialogs, drawers, accordions, tooltips, menus, tables, lists, dividers, key caps, skeletons, and the Design Guide's own blocks: mastheads, section headings, subheadings, windows, cards, tabbed boxes, segment bars, swatches and textured surfaces.
 >
@@ -183,10 +183,10 @@ Need helper classes astrostyle does not ship? Generate them from a map, with mob
 
 ```scss
 @include ap.utilities((
-  gap: (property: gap, values: (sm: ap.space(sm), lg: ap.space(lg)), responsive: true),
+  indent: (property: text-indent, values: (sm: ap.space(sm), lg: ap.space(lg)), responsive: true),
   fade: (property: opacity, values: (50: 0.5, 75: 0.75)),
 ));
-// .ap-u-gap-sm, .ap-u-gap-lg, .ap-u-gap-sm@md …, .ap-u-fade-50, .ap-u-fade-75
+// .ap-u-indent-sm, .ap-u-indent-lg, .ap-u-indent-sm@md …, .ap-u-fade-50, .ap-u-fade-75
 ```
 
 At runtime, any token can be overridden with plain CSS. astrostyle lives in cascade layers, so your styles always win:
@@ -388,7 +388,7 @@ The house rules, illustrated. Each image has an expandable text version below it
 <summary>Text version of Selectors &amp; naming</summary>
 
 - BEM with ITCSS namespaces: `.ap-c-button`, `.ap-c-button__icon`, `.ap-c-button--accent`, `.ap-o-stack`, `.ap-u-truncate`.
-- Responsive utilities take a breakpoint suffix: `.ap-u-hidden@md`, `.ap-u-px-lg@md`.
+- Responsive utilities take a breakpoint suffix: `.ap-u-hidden@md`, `.ap-u-px-lg@md`, `.ap-u-flex-row@md`.
 - Specificity budget: `(0,0,0)` in Generic and Elements (everything wrapped in `:where()`), `(0,1,0)` everywhere else.
 - Never use IDs, `!important`, type-qualified classes (`button.ap-c-button`) or chains between components (`.ap-c-card .ap-c-button`).
 - States come from native and ARIA attributes first (`:disabled`, `[aria-invalid="true"]`, `[aria-expanded="true"]`, `[aria-current]`). `is-*` and `has-*` classes only when no attribute fits.

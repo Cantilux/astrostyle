@@ -2,9 +2,8 @@
 // properties and mobile-first responsive variants: `.ap-u-p-md`, `.ap-u-mt-0`, `.ap-u-mx-auto`,
 // `.ap-u-px-lg@md`. A configuration of the utility generator.
 @use 'sass:map';
-@use '../settings/scales';
-@use '../tools/functions';
 @use '../tools/utilities';
+@use 'shared' as u;
 
 // Class name part after `m` or `p`: the side or axis and the logical properties it sets. All
 // sides first, then the axes, then single sides, so a narrower class wins over a wider one.
@@ -17,17 +16,6 @@ $_sides: (
   s: '-inline-start',
   e: '-inline-end',
 );
-
-// (step: value) map of the space scale, after a `0` step.
-@function _steps() {
-  $steps: (0: 0);
-
-  @each $step, $value in scales.$space-values {
-    $steps: map.set($steps, $step, functions.space($step));
-  }
-
-  @return $steps;
-}
 
 // Utility definitions of `$property` (margin or padding) for every side, named `<letter><side>`.
 @function _family($property, $letter, $values) {
@@ -46,7 +34,7 @@ $_sides: (
 
 // Emits the margin (space steps and `auto`) and padding utilities and their responsive variants.
 @mixin emit {
-  $steps: _steps();
+  $steps: u.space-steps();
 
   @include utilities.rules(
     map.merge(_family(margin, m, map.set($steps, auto, auto)), _family(padding, p, $steps))
