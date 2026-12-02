@@ -56,20 +56,42 @@
   <p class="docs-note">A single side or axis wins over all sides: <code>ap-u-p-md ap-u-pt-0</code> drops only the top padding.</p>
 </section>
 
+<section class="ap-o-stack ap-o-stack--gap-lg" aria-labelledby="flex">
+  <h2 class="ap-c-section-heading" id="flex">Flex and alignment <span class="ap-c-section-heading__index">06</span></h2>
+  <p>Direction, wrapping, justification, alignment and gaps for flex containers, with a variant at every breakpoint (<code>ap-u-flex-row@md</code>). Pair them with <code>ap-u-flex</code>. Alignment and gaps work on grid containers too.</p>
+  <div class="docs-flex ap-u-flex ap-u-flex-column ap-u-flex-row@md ap-u-justify-between ap-u-align-center ap-u-gap-sm ap-u-p-sm">
+    <code class="docs-box ap-u-block">flex-column</code>
+    <code class="docs-box ap-u-block">flex-row@md<br>from md up</code>
+    <code class="docs-box ap-u-block">justify-between align-center</code>
+  </div>
+  <div class="docs-flex ap-u-flex ap-u-flex-wrap ap-u-gap-x-xl ap-u-gap-y-xs ap-u-p-sm">
+    <code class="docs-box ap-u-block">flex-wrap</code>
+    <code class="docs-box ap-u-block">gap-x-xl</code>
+    <code class="docs-box ap-u-block">gap-y-xs<br>between rows</code>
+    <code class="docs-box ap-u-block ap-u-align-self-end">align-self-end</code>
+  </div>
+  <div class="ap-o-stack ap-o-stack--gap-sm">
+    <p>Direction: <code>ap-u-flex-row</code>, <code>-row-reverse</code>, <code>-column</code>, <code>-column-reverse</code>. Wrap: <code>ap-u-flex-wrap</code>, <code>-nowrap</code>, <code>-wrap-reverse</code>.</p>
+    <p>Main axis: <code>ap-u-justify-&lt;start|end|center|between|around|evenly&gt;</code>. Cross axis: <code>ap-u-align-&lt;start|end|center|baseline|stretch&gt;</code> for the items, <code>ap-u-align-self-&lt;auto|start|…&gt;</code> on one item, <code>ap-u-align-content-&lt;start|…|evenly|stretch&gt;</code> for wrapped lines. <code>start</code> and <code>end</code> follow the flex direction.</p>
+    <p>Gaps: <code>ap-u-gap-&lt;step&gt;</code> on both axes, <code>ap-u-gap-x-&lt;step&gt;</code> between columns, <code>ap-u-gap-y-&lt;step&gt;</code> between rows; steps as for spacing.</p>
+  </div>
+  <p class="docs-note">A single axis wins over both: <code>ap-u-gap-md ap-u-gap-y-0</code> keeps only the column gap.</p>
+</section>
+
 <section class="ap-o-stack ap-o-stack--gap-lg" aria-labelledby="api">
-  <h2 class="ap-c-section-heading" id="api">Your own utilities <span class="ap-c-section-heading__index">06</span></h2>
+  <h2 class="ap-c-section-heading" id="api">Your own utilities <span class="ap-c-section-heading__index">07</span></h2>
   <p>With Sass, <code>ap.utilities()</code> generates helper classes from a map, in the same utilities layer and with the same mobile-first variants. Each entry names a utility; its classes are <code>ap-u-&lt;class&gt;-&lt;value&gt;</code>.</p>
   <pre tabindex="0"><code>@use 'pkg:astrostyle' as ap;
 @include ap.emit;
 
 @include ap.utilities((
-  gap: (property: gap, values: (sm: ap.space(sm), lg: ap.space(lg)), responsive: true),
+  indent: (property: text-indent, values: (sm: ap.space(sm), lg: ap.space(lg)), responsive: true),
   fade: (property: opacity, values: (50: 0.5, 75: 0.75)),
   overflow: (property: overflow, values: (auto, hidden), responsive: (md, lg)),
   shadow: (property: box-shadow, values: (null: ap.token(elevation-raised))),
 ));
 
-// .ap-u-gap-sm  .ap-u-gap-lg  .ap-u-gap-sm@sm … .ap-u-gap-lg@xl
+// .ap-u-indent-sm  .ap-u-indent-lg  .ap-u-indent-sm@sm … .ap-u-indent-lg@xl
 // .ap-u-fade-50  .ap-u-fade-75  .ap-u-overflow-auto  .ap-u-overflow-hidden@md  .ap-u-shadow</code></pre>
   <div class="ap-o-stack ap-o-stack--gap-sm">
     <p><code>property</code>: one CSS property, or a list that all take the value.</p>

@@ -86,6 +86,81 @@ test('spacing utilities follow steps added to the space scale', () => {
   })
 })
 
+test('flex utilities set direction, wrap, justification and alignment', () => {
+  const families = {
+    'flex-direction': {
+      'flex-row': 'row',
+      'flex-row-reverse': 'row-reverse',
+      'flex-column': 'column',
+      'flex-column-reverse': 'column-reverse',
+    },
+    'flex-wrap': {
+      'flex-wrap': 'wrap',
+      'flex-nowrap': 'nowrap',
+      'flex-wrap-reverse': 'wrap-reverse',
+    },
+    'justify-content': {
+      'justify-start': 'flex-start',
+      'justify-end': 'flex-end',
+      'justify-center': 'center',
+      'justify-between': 'space-between',
+      'justify-around': 'space-around',
+      'justify-evenly': 'space-evenly',
+    },
+    'align-items': {
+      'align-start': 'flex-start',
+      'align-end': 'flex-end',
+      'align-center': 'center',
+      'align-baseline': 'baseline',
+      'align-stretch': 'stretch',
+    },
+    'align-self': {
+      'align-self-auto': 'auto',
+      'align-self-start': 'flex-start',
+      'align-self-end': 'flex-end',
+      'align-self-center': 'center',
+      'align-self-baseline': 'baseline',
+      'align-self-stretch': 'stretch',
+    },
+    'align-content': {
+      'align-content-start': 'flex-start',
+      'align-content-end': 'flex-end',
+      'align-content-center': 'center',
+      'align-content-between': 'space-between',
+      'align-content-around': 'space-around',
+      'align-content-evenly': 'space-evenly',
+      'align-content-stretch': 'stretch',
+    },
+  }
+  for (const [property, classes] of Object.entries(families)) {
+    for (const [name, value] of Object.entries(classes)) {
+      assert.deepEqual(declarationsOf(css, `.ap-u-${name}`), { [property]: value }, name)
+      assert.deepEqual(declarationsOf(css, `.ap-u-${name}\\@md`), { [property]: value }, name)
+    }
+  }
+})
+
+test('gap utilities take the space scale on both axes or one', () => {
+  for (const [name, property] of [
+    ['gap', 'gap'],
+    ['gap-x', 'column-gap'],
+    ['gap-y', 'row-gap'],
+  ]) {
+    assert.deepEqual(declarationsOf(css, `.ap-u-${name}-0`), { [property]: '0' })
+    for (const step of ['xxs', 'xs', 'sm', 'md', 'lg', 'xl', 'xxl']) {
+      assert.deepEqual(declarationsOf(css, `.ap-u-${name}-${step}\\@lg`), {
+        [property]: `var(--ap-space-${step})`,
+      })
+    }
+  }
+  const order = rules(css).flatMap((rule) => rule.selectors)
+  assert.ok(order.indexOf('.ap-u-gap-md') < order.indexOf('.ap-u-gap-x-0'))
+  assert.ok(order.indexOf('.ap-u-gap-x-0') < order.indexOf('.ap-u-gap-lg\\@sm'))
+  assert.deepEqual(declarationsOf(compileConfigured('$space: (huge: 64px)'), '.ap-u-gap-y-huge'), {
+    'row-gap': 'var(--ap-space-huge)',
+  })
+})
+
 // Compiles `@include ap.utilities(<map>)` after the configured `@use`.
 const custom = (map, config = '') =>
   compileFixture(

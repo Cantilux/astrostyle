@@ -1,7 +1,21 @@
 // Helpers shared by the utilities (ITCSS Utilities, no CSS output until included).
+@use 'sass:map';
+@use '../settings/scales';
+@use '../tools/functions';
 @use '../tools/utilities';
 
 // Selector of a utility class, optionally with a responsive `@<breakpoint>` suffix.
 @function utility($name, $breakpoint: null) {
   @return utilities.selector($name, $breakpoint);
+}
+
+// (step: value) map of the space scale, after a `0` step, including steps added to `$space`.
+@function space-steps() {
+  $steps: (0: 0);
+
+  @each $step, $value in scales.$space-values {
+    $steps: map.set($steps, $step, functions.space($step));
+  }
+
+  @return $steps;
 }

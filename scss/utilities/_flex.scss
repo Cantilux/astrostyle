@@ -1,0 +1,78 @@
+// Flex and alignment utilities (ITCSS Utilities): direction, wrap, justification, alignment and
+// gaps from the space scale, each with mobile-first responsive variants: `.ap-u-flex-column`,
+// `.ap-u-justify-between`, `.ap-u-align-center`, `.ap-u-gap-md`, `.ap-u-flex-row@md`. Alignment
+// and gaps work on grid containers too. A configuration of the utility generator.
+@use 'sass:map';
+@use '../tools/utilities';
+@use 'shared' as u;
+
+// `start` and `end` follow the flex direction (`flex-start`, `flex-end`), as the cluster does.
+$_distribution: (
+  start: flex-start,
+  end: flex-end,
+  center: center,
+  between: space-between,
+  around: space-around,
+  evenly: space-evenly,
+);
+
+$_alignment: (
+  start: flex-start,
+  end: flex-end,
+  center: center,
+  baseline: baseline,
+  stretch: stretch,
+);
+
+// Every family but the gaps, in output order.
+$_utilities: (
+  direction: (
+    property: flex-direction,
+    class: flex,
+    values: (row, row-reverse, column, column-reverse),
+    responsive: true,
+  ),
+  wrap: (
+    property: flex-wrap,
+    class: flex,
+    values: (wrap, nowrap, wrap-reverse),
+    responsive: true,
+  ),
+  justify: (
+    property: justify-content,
+    values: $_distribution,
+    responsive: true,
+  ),
+  align: (
+    property: align-items,
+    values: $_alignment,
+    responsive: true,
+  ),
+  align-self: (
+    property: align-self,
+    values: map.merge((auto: auto), $_alignment),
+    responsive: true,
+  ),
+  align-content: (
+    property: align-content,
+    values: map.set($_distribution, stretch, stretch),
+    responsive: true,
+  ),
+);
+
+// Gap utilities: both axes first, then `x` (between columns) and `y` (between rows), so a single
+// axis wins over both.
+@function _gaps() {
+  $steps: u.space-steps();
+
+  @return (
+    gap: (property: gap, values: $steps, responsive: true),
+    gap-x: (property: column-gap, values: $steps, responsive: true),
+    gap-y: (property: row-gap, values: $steps, responsive: true),
+  );
+}
+
+// Emits the flex, alignment and gap utilities and their responsive variants.
+@mixin emit {
+  @include utilities.rules(map.merge($_utilities, _gaps()));
+}
