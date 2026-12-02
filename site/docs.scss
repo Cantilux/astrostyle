@@ -168,6 +168,12 @@
   white-space: nowrap;
 }
 
+// Spacing utilities demo: the frame shows the padding a utility class sets around its content.
+.docs-space {
+  border-radius: ap.token('radius-control');
+  background-color: ap.token('surface-3');
+}
+
 .docs-note {
   color: ap.token('text-muted');
 }

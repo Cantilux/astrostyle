@@ -24,11 +24,11 @@
 > [!IMPORTANT]
 > **🛰️ Engines warming up.**
 >
-> **In place:** design tokens, light and dark themes, a `sm`/`md`/`lg` size scale with compact density regions, five tones (accent, success, warning, danger, info) shared by every toned component, the Design Guide fonts that may be redistributed, the reset, element defaults, layout objects (stack, cluster, grid, sidebar, switcher, frame, container), utilities and the Sass toolbox.
+> **In place:** design tokens, light and dark themes, a `sm`/`md`/`lg` size scale with compact density regions, five tones (accent, success, warning, danger, info) shared by every toned component, the Design Guide fonts that may be redistributed, the reset, element defaults, layout objects (stack, cluster, grid, sidebar, switcher, frame, container), utilities (text roles, truncation, visually hidden, responsive display, spacing) and the Sass toolbox.
 >
 > **Components:** buttons, button groups, fields, inputs, selects, a searchable combobox, checkboxes, radios, switches, ranges, segmented meters, breadcrumbs, pagination, tabs, tags, callouts, progress bars, spinners, empty states, toasts, dialogs, drawers, accordions, tooltips, menus, tables, lists, dividers, key caps, skeletons, and the Design Guide's own blocks: mastheads, section headings, subheadings, windows, cards, tabbed boxes, segment bars, swatches and textured surfaces.
 >
-> **Next:** the road to `1.0.0`, one [milestone](https://github.com/Cantilux/astrostyle/milestones) per minor version: utilities, icons, more form, navigation and content components, then the API freeze, an accessibility audit, the browser matrix and a customization guide. The full list is in the [roadmap](https://github.com/Cantilux/astrostyle/issues/94). Until then, minor versions may still change the API.
+> **Next:** the road to `1.0.0`, one [milestone](https://github.com/Cantilux/astrostyle/milestones) per minor version: more utilities, icons, more form, navigation and content components, then the API freeze, an accessibility audit, the browser matrix and a customization guide. The full list is in the [roadmap](https://github.com/Cantilux/astrostyle/issues/94). Until then, minor versions may still change the API.
 
 > [!NOTE]
 > astrostyle is an independent production by Enrico Cantile and is not affiliated with Crescent Chimera. It is published under the [ASTROPRISMA Third Party License](https://www.astroprisma.com/license).
@@ -184,9 +184,9 @@ Need helper classes astrostyle does not ship? Generate them from a map, with mob
 ```scss
 @include ap.utilities((
   gap: (property: gap, values: (sm: ap.space(sm), lg: ap.space(lg)), responsive: true),
-  px: (property: (padding-inline-start, padding-inline-end), values: (0: 0, md: ap.space(md))),
+  fade: (property: opacity, values: (50: 0.5, 75: 0.75)),
 ));
-// .ap-u-gap-sm, .ap-u-gap-lg, .ap-u-gap-sm@md …, .ap-u-px-0, .ap-u-px-md
+// .ap-u-gap-sm, .ap-u-gap-lg, .ap-u-gap-sm@md …, .ap-u-fade-50, .ap-u-fade-75
 ```
 
 At runtime, any token can be overridden with plain CSS. astrostyle lives in cascade layers, so your styles always win:
@@ -388,7 +388,7 @@ The house rules, illustrated. Each image has an expandable text version below it
 <summary>Text version of Selectors &amp; naming</summary>
 
 - BEM with ITCSS namespaces: `.ap-c-button`, `.ap-c-button__icon`, `.ap-c-button--accent`, `.ap-o-stack`, `.ap-u-truncate`.
-- Responsive utilities take a breakpoint suffix: `.ap-u-hidden@md`.
+- Responsive utilities take a breakpoint suffix: `.ap-u-hidden@md`, `.ap-u-px-lg@md`.
 - Specificity budget: `(0,0,0)` in Generic and Elements (everything wrapped in `:where()`), `(0,1,0)` everywhere else.
 - Never use IDs, `!important`, type-qualified classes (`button.ap-c-button`) or chains between components (`.ap-c-card .ap-c-button`).
 - States come from native and ARIA attributes first (`:disabled`, `[aria-invalid="true"]`, `[aria-expanded="true"]`, `[aria-current]`). `is-*` and `has-*` classes only when no attribute fits.
