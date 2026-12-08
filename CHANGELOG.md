@@ -1,5 +1,22 @@
 # astrostyle
 
+## 0.9.0
+
+### Minor Changes
+
+- 04f784b: Flex and alignment utilities (#50), each with a mobile-first `@<breakpoint>` variant:
+  
+  - Direction and wrap: `ap-u-flex-row`, `ap-u-flex-row-reverse`, `ap-u-flex-column`, `ap-u-flex-column-reverse`, `ap-u-flex-wrap`, `ap-u-flex-nowrap`, `ap-u-flex-wrap-reverse`. Pair them with `ap-u-flex` or `ap-u-inline-flex`.
+  - Main axis: `ap-u-justify-<start|end|center|between|around|evenly>`. Cross axis: `ap-u-align-<start|end|center|baseline|stretch>` (`align-items`), `ap-u-align-self-<auto|start|end|center|baseline|stretch>` and `ap-u-align-content-<start|end|center|between|around|evenly|stretch>`. `start` and `end` follow the flex direction.
+  - Gaps from the space scale: `ap-u-gap-<step>`, `ap-u-gap-x-<step>` (`column-gap`) and `ap-u-gap-y-<step>` (`row-gap`), with `0` and any step added to `$space`; a single axis wins over both.
+  - Alignment and gaps work on grid containers too.
+- 24dd1dc: Spacing utilities (#49): margin and padding classes from the space scale, `ap-u-<m|p><side>-<step>`, each with a mobile-first `@<breakpoint>` variant.
+  
+  - Sides: none for every side, `x` and `y` for the inline and block axes, `t`, `b`, `s` and `e` for block start, block end, inline start and inline end. They set logical properties, so `s` and `e` follow the writing direction.
+  - Steps: `0`, `xxs` to `xxl` and any step added to `$space`; margins also take `auto` (`ap-u-mx-auto`).
+  - A single side or axis wins over all sides (`ap-u-p-md ap-u-pt-0`), and a wider breakpoint over a narrower one.
+  - They are generated with `ap.utilities()`, in the utilities layer, and left out with `$emit-utilities: false`.
+
 ## 0.8.0
 
 ### Minor Changes
